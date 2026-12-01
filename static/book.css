@@ -1,0 +1,552 @@
+/* =========================================================
+   高中古诗文对照译注 · 打印样式
+   纯白背景，黑字，适合 A4 双面/单面打印
+   ========================================================= */
+
+@font-face {
+  font-family: "SourceSerif";
+  src: url("../assets/fonts/SourceHanSerifCN-Regular.otf");
+  font-weight: 400;
+  font-style: normal;
+}
+@font-face {
+  font-family: "SourceSerif";
+  src: url("../assets/fonts/SourceHanSerifCN-Bold.otf");
+  font-weight: 700;
+  font-style: normal;
+}
+@font-face {
+  font-family: "WenKai";
+  src: url("../assets/fonts/LXGWWenKai-Regular.ttf");
+  font-weight: 400;
+  font-style: normal;
+}
+
+@page {
+  size: A4;
+  margin: 19mm 20mm 17mm 20mm;
+  @top-left {
+    content: "高中古诗文对照译注";
+    font-family: "SourceSerif", "SimSun", serif;
+    font-size: 7.8pt;
+    color: #444;
+    vertical-align: bottom;
+    padding-bottom: 2mm;
+  }
+  @top-right {
+    content: string(piecetitle);
+    font-family: "SourceSerif", "SimSun", serif;
+    font-size: 7.8pt;
+    color: #444;
+    vertical-align: bottom;
+    padding-bottom: 2mm;
+  }
+  @bottom-center {
+    content: none;
+  }
+}
+
+@page cover {
+  margin: 0;
+  @top-left { content: none; }
+  @top-right { content: none; }
+  @bottom-center { content: none; }
+}
+
+@page front {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+@page part {
+  @top-left { content: none; }
+  @top-right { content: none; }
+}
+
+html {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #111;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  background: #fff;
+  color: #111;
+  font-family: "SourceSerif", "SimSun", serif;
+  font-size: 10.5pt;
+  line-height: 1.65;
+  text-align: justify;
+  hyphens: none;
+}
+
+/* ---------- 封面 ---------- */
+.cover {
+  page: cover;
+  height: 297mm;
+  box-sizing: border-box;
+  padding: 55mm 28mm 26mm;
+  position: relative;
+  break-after: page;
+  background: #fff;
+}
+.cover .topline {
+  border-top: 1.4pt solid #111;
+  border-bottom: 0.4pt solid #111;
+  height: 3.2mm;
+  margin-bottom: 14mm;
+}
+.cover .kicker {
+  font-size: 10pt;
+  letter-spacing: 0.32em;
+  color: #222;
+  margin-bottom: 8mm;
+}
+.cover h1 {
+  font-size: 37pt;
+  line-height: 1.28;
+  font-weight: 700;
+  letter-spacing: 0.10em;
+  margin: 0;
+}
+.cover .sub {
+  font-size: 14pt;
+  line-height: 1.8;
+  letter-spacing: 0.16em;
+  margin-top: 9mm;
+  color: #222;
+}
+.cover .rule {
+  border-top: 0.5pt solid #111;
+  width: 46%;
+  margin: 14mm 0 0;
+}
+.cover .note {
+  position: absolute;
+  left: 28mm;
+  right: 28mm;
+  bottom: 30mm;
+  font-size: 9pt;
+  line-height: 1.9;
+  color: #333;
+}
+.cover .note .row {
+  display: flex;
+  justify-content: space-between;
+  border-top: 0.4pt solid #999;
+  padding-top: 3mm;
+}
+
+/* ---------- 前置页 ---------- */
+.front {
+  page: front;
+  break-after: page;
+}
+.front-title {
+  text-align: center;
+  font-size: 18pt;
+  font-weight: 700;
+  letter-spacing: 0.28em;
+  margin: 4mm 0 12mm;
+}
+.front p {
+  font-size: 10pt;
+  line-height: 1.95;
+  margin: 0 0 4mm;
+  text-indent: 2em;
+}
+.front p.noindent { text-indent: 0; }
+.front .small {
+  font-size: 9pt;
+  color: #333;
+  line-height: 1.85;
+}
+.front .sign {
+  text-align: right;
+  font-size: 9pt;
+  color: #333;
+  margin-top: 12mm;
+}
+
+/* ---------- 目录 ---------- */
+.toc-page {
+  page: front;
+  break-after: page;
+}
+.toc {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 10pt;
+  line-height: 1.5;
+  margin-top: 2mm;
+  table-layout: fixed;
+  break-inside: auto;
+}
+.toc tr {
+  break-inside: avoid;
+}
+.toc td {
+  padding: 1.55mm 0;
+  vertical-align: bottom;
+  text-align: left;
+  text-align-last: auto;
+}
+.toc .part td {
+  font-weight: 700;
+  font-size: 10.5pt;
+  padding-top: 5.5mm;
+  padding-bottom: 1.2mm;
+  border-bottom: 0.4pt solid #bbb;
+}
+.toc .t {
+  white-space: nowrap;
+  width: 66%;
+}
+.toc .work .t {
+  padding-left: 6mm;
+}
+.toc .work .t .mark {
+  display: inline-block;
+  width: 4mm;
+  color: #111;
+  font-size: 7pt;
+  vertical-align: 1.5pt;
+}
+.toc .dots {
+  border-bottom: 0.5pt dotted #888;
+  width: 24%;
+}
+.toc .pg {
+  text-align: right;
+  text-align-last: auto;
+  width: 10%;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.toc .pg[data-href]::after {
+  content: target-counter(attr(data-href), page);
+}
+.toc .pg.static::after {
+  content: none;
+}
+.toc .pg.static {
+  color: #111;
+}
+.toc .part .pg.static::after {
+  content: none;
+}
+.toc .part .pg[data-href]::after {
+  content: target-counter(attr(data-href), page);
+}
+
+/* ---------- 编章 ---------- */
+.part-title {
+  page: part;
+  break-before: page;
+  break-after: page;
+  padding-top: 58mm;
+  text-align: center;
+}
+.part-title .num {
+  font-size: 10pt;
+  letter-spacing: 0.4em;
+  color: #444;
+  margin-bottom: 8mm;
+}
+.part-title h1 {
+  font-size: 27pt;
+  font-weight: 700;
+  letter-spacing: 0.22em;
+  margin: 0;
+}
+.part-title .rule {
+  width: 36mm;
+  border-top: 0.8pt solid #111;
+  margin: 10mm auto 8mm;
+}
+.part-title .desc {
+  font-size: 10pt;
+  color: #333;
+  line-height: 1.9;
+}
+
+/* ---------- 篇目 ---------- */
+.piece {
+  break-before: page;
+  counter-reset: footnote;
+}
+.piece-head {
+  text-align: center;
+  margin: 0 0 7mm;
+}
+.piece-head .kicker {
+  font-size: 8.2pt;
+  letter-spacing: 0.16em;
+  color: #444;
+  margin-bottom: 3mm;
+}
+.piece-head h2 {
+  font-size: 21pt;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  line-height: 1.4;
+  margin: 0;
+  string-set: piecetitle content();
+}
+.piece-head .byline {
+  font-size: 10pt;
+  color: #222;
+  margin-top: 3mm;
+}
+.piece-head .tags {
+  font-size: 8pt;
+  letter-spacing: 0.10em;
+  color: #444;
+  margin-top: 2.2mm;
+}
+.piece-head .tags .sep {
+  color: #999;
+  margin: 0 1.6mm;
+}
+.piece-head .scope {
+  font-size: 8pt;
+  color: #333;
+  margin-top: 1.8mm;
+}
+
+.intro {
+  font-size: 9.2pt;
+  line-height: 1.8;
+  color: #222;
+  border-left: 1.4pt solid #111;
+  padding: 0 0 0 3.6mm;
+  margin: 0 0 7mm;
+  text-align: justify;
+}
+.intro .label {
+  font-weight: 700;
+  margin-right: 0.4em;
+}
+
+/* 正文对照 */
+.pairs {
+  margin: 0;
+}
+.pair {
+  margin: 0 0 2.7mm;
+  break-inside: avoid;
+}
+.pair .orig {
+  font-size: 14pt;
+  line-height: 1.55;
+  font-weight: 400;
+  letter-spacing: 0.025em;
+  color: #111;
+  text-align-last: auto;
+}
+.pair .trans {
+  font-size: 9pt;
+  line-height: 1.65;
+  color: #333;
+  margin-top: 0.15mm;
+  text-align: justify;
+  text-align-last: auto;
+  font-family: "WenKai", "KaiTi", "STKaiti", serif;
+}
+.pair .trans .mark {
+  font-size: 7.2pt;
+  color: #777;
+  margin-right: 0.35em;
+}
+.pair .trans .mark::before {
+  content: "译";
+}
+.poem .pair {
+  margin-bottom: 4.2mm;
+  text-align: center;
+}
+.poem .pair .orig {
+  font-size: 15pt;
+  line-height: 1.55;
+  letter-spacing: 0.06em;
+  text-align: center;
+  text-align-last: center;
+}
+.poem .pair .trans {
+  text-align: center;
+  text-align-last: center;
+  color: #333;
+}
+.poem .pair .trans .mark {
+  margin-right: 0.25em;
+}
+.poem.long .pair .orig {
+  font-size: 14.2pt;
+}
+
+/* 篇末 */
+.piece-end {
+  margin-top: 9mm;
+  text-align: center;
+  color: #888;
+  font-size: 8pt;
+  letter-spacing: 0.3em;
+}
+
+/* 脚注 */
+.footnote {
+  float: footnote;
+  font-size: 8pt;
+  line-height: 1.55;
+  color: #333;
+  text-align: justify;
+  font-family: "WenKai", "KaiTi", "STKaiti", serif;
+}
+::footnote-call {
+  content: counter(footnote);
+  font-size: 6.8pt;
+  vertical-align: super;
+  line-height: 0;
+  color: #111;
+}
+::footnote-marker {
+  font-size: 6.8pt;
+  color: #111;
+}
+@page {
+  @footnote {
+    border-top: 0.45pt solid #555;
+    padding-top: 2.2mm;
+    margin-top: 4mm;
+  }
+}
+
+/* ---------- 附录 ---------- */
+.appendix {
+  break-before: page;
+}
+.appendix h1 {
+  font-size: 20pt;
+  text-align: center;
+  letter-spacing: 0.2em;
+  margin: 2mm 0 4mm;
+  string-set: piecetitle content();
+}
+.appendix .lead {
+  font-size: 9.5pt;
+  line-height: 1.8;
+  color: #333;
+  margin: 0 0 7mm;
+  text-align: center;
+}
+.checklist {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 9.2pt;
+  line-height: 1.6;
+}
+.checklist th {
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 0.7pt solid #111;
+  padding: 2mm 1.5mm;
+}
+.checklist td {
+  border-bottom: 0.35pt solid #ccc;
+  padding: 1.55mm 1.5mm;
+  vertical-align: top;
+}
+.checklist td.box {
+  width: 6mm;
+  text-align: center;
+  color: #777;
+}
+.checklist td.idx {
+  width: 9mm;
+  text-align: right;
+  color: #555;
+  font-variant-numeric: tabular-nums;
+}
+.checklist td.pg {
+  width: 11mm;
+  text-align: right;
+  font-variant-numeric: tabular-nums;
+}
+.checklist td.pg a::after {
+  content: target-counter(attr(href), page);
+  color: #111;
+}
+.checklist td.pg a.static::after {
+  content: none;
+}
+.checklist a {
+  color: #111;
+  text-decoration: none;
+}
+.checklist .group td {
+  font-weight: 700;
+  padding-top: 5mm;
+  border-bottom: 0.5pt solid #999;
+}
+.biblio p {
+  font-size: 9.5pt;
+  line-height: 1.9;
+  margin: 0 0 2.4mm;
+  text-indent: -1.2em;
+  padding-left: 1.2em;
+}
+.colophon {
+  break-before: page;
+  page: front;
+  padding-top: 80mm;
+  text-align: center;
+}
+.colophon .mark {
+  font-size: 12pt;
+  letter-spacing: 0.4em;
+  color: #333;
+}
+.colophon .line {
+  width: 30mm;
+  border-top: 0.5pt solid #999;
+  margin: 8mm auto;
+}
+.colophon p {
+  font-size: 9pt;
+  line-height: 2;
+  color: #444;
+  margin: 0;
+}
+
+/* 打印优化 */
+h1, h2, h3 {
+  break-after: avoid;
+}
+tr, td {
+  break-inside: avoid;
+}
+
+/* Paged.js 会给被拆分的块加上 text-align-last: justify，这里逐项纠正 */
+.front-title,
+.part-title,
+.piece-head,
+.piece-head .kicker,
+.piece-head h2,
+.piece-head .byline,
+.piece-head .tags,
+.appendix h1,
+.appendix .lead,
+.colophon {
+  text-align-last: center;
+}
+.intro,
+.checklist td,
+.biblio p {
+  text-align-last: auto;
+}
+.poem .pair .orig,
+.poem .pair .trans {
+  text-align-last: center;
+}

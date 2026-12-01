@@ -1,0 +1,12 @@
+_sources/
+assets/fonts/*.otf
+assets/fonts/*.ttf
+dist/*.png
+dist/sample*
+dist/book.html
+dist/book.pdf
+dist/book_test.pdf
+dist/book_sub.pdf
+__pycache__/
+*.pyc
+.venv/

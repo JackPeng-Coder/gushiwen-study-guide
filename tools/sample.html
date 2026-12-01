@@ -1,0 +1,129 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>排版测试</title>
+<style>
+  @font-face { font-family: "SourceSerif"; src: url("../assets/fonts/SourceHanSerifCN-Regular.otf"); font-weight: 400; }
+  @font-face { font-family: "SourceSerif"; src: url("../assets/fonts/SourceHanSerifCN-Bold.otf"); font-weight: 700; }
+  :root {
+    --ink: #111;
+    --soft: #333;
+    --faint: #555;
+  }
+  @page {
+    size: A4;
+    margin: 20mm 21mm 18mm 21mm;
+    @top-left { content: string(booktitle); font: 8pt "SourceSerif"; color: #555; }
+    @top-right { content: string(piecetitle); font: 8pt "SourceSerif"; color: #555; }
+    @bottom-center { content: counter(page); font: 8.5pt "SourceSerif"; color: #333; }
+  }
+  @page cover { margin: 0; @top-left { content: none; } @top-right { content: none; } @bottom-center { content: none; } }
+  @page front { @top-left { content: none; } @top-right { content: none; } }
+  html, body { margin: 0; padding: 0; background: #fff; color: var(--ink); }
+  body { font-family: "SourceSerif", "SimSun", serif; font-size: 10.5pt; line-height: 1.65; string-set: booktitle "高中古诗文对照译注"; }
+  .cover { page: cover; height: 297mm; box-sizing: border-box; padding: 58mm 30mm 30mm; position: relative; break-after: page; }
+  .cover .rule { border-top: 1.2pt solid #111; border-bottom: .4pt solid #111; height: 3mm; margin: 8mm 0; }
+  .cover h1 { font-size: 34pt; font-weight: 700; letter-spacing: .12em; margin: 0; }
+  .cover .sub { font-size: 15pt; letter-spacing: .18em; margin-top: 6mm; }
+  .cover .meta { position: absolute; bottom: 35mm; left: 30mm; right: 30mm; font-size: 9pt; color: #444; display: flex; justify-content: space-between; }
+  .front { page: front; break-after: page; }
+  .front h2 { font-size: 18pt; text-align: center; margin: 6mm 0 12mm; letter-spacing: .2em; }
+  .toc { width: 100%; border-collapse: collapse; font-size: 10.5pt; }
+  .toc td { padding: 2.2mm 0; vertical-align: bottom; }
+  .toc .dots { border-bottom: 1px dotted #777; }
+  .toc .pg { text-align: right; width: 14mm; font-variant-numeric: tabular-nums; }
+  .toc .pg[data-href]::after { content: target-counter(attr(data-href), page); }
+  .toc .lvl1 td { font-weight: 700; padding-top: 6mm; }
+  .toc .lvl2 td:first-child { padding-left: 8mm; }
+  .piece { break-before: page; }
+  .piece-head { text-align: center; margin: 0 0 9mm; }
+  .piece-head .kicker { font-size: 8.5pt; letter-spacing: .18em; color: #555; margin-bottom: 3mm; }
+  .piece-head h2 { font-size: 22pt; margin: 0; letter-spacing: .08em; string-set: piecetitle content(); }
+  .piece-head .byline { font-size: 10pt; color: #333; margin-top: 3mm; }
+  .tags { text-align: center; font-size: 8pt; color: #555; margin-top: 2mm; letter-spacing: .08em; }
+  .intro { font-size: 9.5pt; line-height: 1.75; color: #222; border-left: 1.5pt solid #111; padding-left: 4mm; margin: 0 0 8mm; }
+  .intro b { font-weight: 700; }
+  .pair { margin: 0 0 3.2mm; break-inside: avoid; }
+  .orig { font-size: 14pt; line-height: 1.55; font-weight: 400; letter-spacing: .03em; }
+  .trans { font-size: 9pt; line-height: 1.7; color: #333; margin-top: .2mm; }
+  .trans::before { content: "译 "; font-size: 7.5pt; color: #777; }
+  .poem .orig { text-align: center; font-size: 15pt; letter-spacing: .08em; }
+  .poem .trans { text-align: center; }
+  .poem .pair { margin-bottom: 4.5mm; }
+  .note-ref { font-size: 7pt; vertical-align: super; line-height: 0; color: #000; }
+  .footnotes { font-size: 8pt; line-height: 1.55; color: #333; }
+  .footnotes::before { content: ""; display: block; border-top: .5pt solid #555; width: 32%; margin-bottom: 2mm; }
+  .fn { display: flex; gap: 2mm; margin-bottom: 1mm; }
+  .fn .n { flex: 0 0 4mm; }
+  .fn .t { flex: 1; }
+  .footnote { float: footnote; }
+  ::footnote-call { content: counter(footnote); font-size: 7pt; vertical-align: super; line-height: 0; }
+  ::footnote-marker { font-size: 7pt; }
+  @page { @footnote { border-top: .5pt solid #555; padding-top: 2mm; margin-top: 4mm; } }
+  .end { text-align: center; color: #777; font-size: 8pt; margin-top: 10mm; }
+</style>
+</head>
+<body>
+<section class="cover">
+  <div class="rule"></div>
+  <h1>高中古诗文<br>对照译注</h1>
+  <div class="sub">部编版全五册 · 新课标七十二篇</div>
+  <div class="rule"></div>
+  <div class="meta"><span>原文 · 译文 · 注释</span><span>打印版</span></div>
+</section>
+
+<section class="front">
+  <h2>目 录</h2>
+  <table class="toc">
+    <tr class="lvl1"><td>第一编　必修上册</td><td class="pg"></td></tr>
+    <tr class="lvl2"><td class="dots">短歌行</td><td class="pg" data-href="#duangexing"></td></tr>
+    <tr class="lvl2"><td class="dots">劝学</td><td class="pg" data-href="#quanxue"></td></tr>
+    <tr class="lvl1"><td>第二编　必修下册</td><td class="pg"></td></tr>
+    <tr class="lvl2"><td class="dots">烛之武退秦师</td><td class="pg" data-href="#zhuzhiwu"></td></tr>
+  </table>
+</section>
+
+<article class="piece poem" id="duangexing">
+  <header class="piece-head">
+    <div class="kicker">必修上册 · 第三单元</div>
+    <h2>短歌行</h2>
+    <div class="byline">曹操</div>
+    <div class="tags">高考必背 · 乐府诗</div>
+  </header>
+  <p class="intro"><b>题解：</b>建安十三年，曹操率军南下，于赤壁之战前夕宴饮宾客，即席赋诗。全诗以酒起兴，感叹人生短暂，表达求贤若渴、统一天下的雄心。</p>
+  <div class="pair"><div class="orig">对酒当歌，人生几何！</div><div class="trans">面对美酒应当高歌，人生短促能有多少时光！</div></div>
+  <div class="pair"><div class="orig">譬如朝露，去日苦多。</div><div class="trans">就像清晨的露水，逝去的日子实在太多。</div></div>
+  <div class="pair"><div class="orig">慨当以慷，忧思难忘。</div><div class="trans">宴会上歌声慷慨激昂，心中的忧愁却难以忘怀。</div></div>
+  <div class="pair"><div class="orig">何以解忧？唯有杜康<span class="footnote">杜康：相传为最早造酒的人，这里代指酒。</span>。</div><div class="trans">用什么来排解忧愁？只有美酒。</div></div>
+</article>
+
+<article class="piece" id="quanxue">
+  <header class="piece-head">
+    <div class="kicker">必修上册 · 第六单元</div>
+    <h2>劝学</h2>
+    <div class="byline">荀子</div>
+    <div class="tags">高考必背 · 诸子散文</div>
+  </header>
+  <p class="intro"><b>题解：</b>《劝学》是《荀子》一书的首篇，系统论述学习的意义、作用和方法。课文为节选。</p>
+  <div class="pair"><div class="orig">君子曰：学不可以已。</div><div class="trans">君子说：学习是不可以停止的。</div></div>
+  <div class="pair"><div class="orig">青，取之于蓝，而青于蓝<span class="note-ref">1</span>；冰，水为之，而寒于水。</div><div class="trans">靛青从蓝草中提取，却比蓝草颜色更深；冰是水凝结而成的，却比水更寒冷。</div></div>
+  <div class="pair"><div class="orig">木直中绳，輮以为轮，其曲中规。</div><div class="trans">木材笔直，合乎墨线；用火烘烤把它弯曲成车轮，它的弧度就合乎圆规。</div></div>
+  <div class="footnotes"><div class="fn"><span class="n">1</span><span class="t">青：靛青，一种染料。蓝：蓝草，可提取靛青。于：从；比。</span></div></div>
+</article>
+
+<article class="piece" id="zhuzhiwu">
+  <header class="piece-head">
+    <div class="kicker">必修下册 · 第一单元</div>
+    <h2>烛之武退秦师</h2>
+    <div class="byline">《左传》</div>
+    <div class="tags">非必背 · 先秦史传</div>
+  </header>
+  <p class="intro"><b>题解：</b>鲁僖公三十年，秦、晋围郑，郑国大夫烛之武夜入秦营，以利害说服秦伯撤军，瓦解秦晋联盟。</p>
+  <div class="pair"><div class="orig">晋侯、秦伯围郑，以其无礼于晋，且贰于楚也。</div><div class="trans">晋文公和秦穆公联合围攻郑国，因为郑国曾对晋文公无礼，并且在与晋国结盟的同时又亲近楚国。</div></div>
+  <div class="pair"><div class="orig">晋军函陵，秦军氾南。</div><div class="trans">晋军驻扎在函陵，秦军驻扎在氾水的南面。</div></div>
+</article>
+
+<script src="../assets/vendor/paged.polyfill.js"></script>
+</body>
+</html>

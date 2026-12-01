@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<title>高中古诗文对照译注</title>
+<meta name="author" content="JackPeng">
+<meta name="description" content="部编版高中语文全五册古诗文 + 新课标72篇，原文、逐句译文、注释对照，A4打印版。">
+<style>
+{{ css }}
+</style>
+</head>
+<body>
+
+<!-- ======================= 封面 ======================= -->
+<section class="cover">
+  <div class="topline"></div>
+  <div class="kicker">部编版高中语文 · 全五册</div>
+  <h1>高中古诗文<br>对照译注</h1>
+  <div class="sub">新课标七十二篇 · 原文译文注释</div>
+  <div class="rule"></div>
+  <div class="note">
+    <div class="row"><span>必修上 · 必修下 · 选择性必修上中下</span><span>共 {{ total_works }} 篇</span></div>
+    <div class="row"><span>原文大字 · 译文小字 · 页下精注</span><span>打印版</span></div>
+  </div>
+</section>
+
+<!-- ======================= 编辑说明 ======================= -->
+<section class="front">
+  <div class="front-title">编 辑 说 明</div>
+  <p>本书专为高中古诗文学习与高考背诵编写，收录统编版（部编版）高中语文必修上册、必修下册、选择性必修上册、选择性必修中册、选择性必修下册中的全部古诗文，并补入《普通高中语文课程标准（2017年版2020年修订）》“古诗文背诵推荐篇目”（俗称“72篇”）中未见于教材的篇目，共计 {{ total_works }} 篇。</p>
+  <p>全书按教材册次编排，每册之内大致依课文顺序排列；第六编为课标补充篇目。每篇正文采用“一句原文、一句译文”的对照形式：原文用较大字号排印，译文紧附其下，便于诵读、对读与默写检查。需要解释的字词、通假、古今异义、词类活用、典故及文化常识，以页下注的形式随文标注。</p>
+  <p>译文以直译为主，意译为辅，力求逐句对应；遇到古今语序差异较大之处，按现代汉语习惯适当调整，但不改变原意。注释参考了历代重要注本、现行高中语文教材及权威古籍网站，并参以编者理解；译文与注释均为本书新撰，不用成说照搬。原文以教材通行版本为准；教材节选篇目按节选范围收录，课标篇目按课标规定范围收录，篇首“背诵范围”另有说明的，以说明为准。</p>
+  <p>标有“◆ 高考必背”的篇目，属于新课标高中古诗文背诵推荐篇目；未标者为了解、鉴赏或高考文言文阅读的常用篇目，学有余力亦可诵读。部分教材篇目与课标篇目范围重合而文字略有出入，本书保留教材篇目，另在第六编列出课标补充范围，以便对照。</p>
+  <p class="small noindent">使用建议：初读先看原文，遇到难字再看页下注；对读时先自译一句，再看小字译文；复习时遮住译文，据原文复述大意，再对照检查。书末附“高考必背篇目索引”，可作背诵打卡表使用。</p>
+  <div class="sign">编　者<br>2026年12月</div>
+</section>
+
+<!-- ======================= 使用说明 ======================= -->
+<section class="front">
+  <div class="front-title">使 用 说 明</div>
+  <p class="noindent"><b>一、篇目</b>　篇名之下依次标注教材册次、单元、作者与出处。第六编为课标补充篇目，按必修、选择性必修、选修的课标顺序排列。</p>
+  <p class="noindent"><b>二、原文</b>　原文用较大字号排印。诗、词、曲一般一句一行；文、赋、序按句读切分，长句适当断开，以便与译文逐句对应。</p>
+  <p class="noindent"><b>三、译文</b>　每句原文之下附一句现代汉语译文，以“译”字标示。译文力求贴切、简洁，保留原文的语气与层次；韵文尽量照顾节奏，但不强求押韵。</p>
+  <p class="noindent"><b>四、注释</b>　页下注以序号随文标出，内容包括生僻字注音、通假字、古今异义、词类活用、特殊句式、典故、人名地名及文化常识。同一条注释在本篇内一般只注一次。</p>
+  <p class="noindent"><b>五、标记</b>　“◆ 高考必背”表示该篇属于新课标高中古诗文背诵推荐篇目；“背诵范围”注明课标规定的节选范围；未标“高考必背”的篇目为教材中的古诗文，供阅读、鉴赏与文言训练使用。</p>
+  <p class="noindent"><b>六、版本</b>　教材以人民教育出版社统编版高中语文教材为准；课标篇目以《普通高中语文课程标准（2017年版2020年修订）》附录为准。原文异文一般不出校，少数重要异文在注中说明。</p>
+  <div class="sign">编　者</div>
+</section>
+
+<!-- ======================= 目录 ======================= -->
+<section class="toc-page">
+  <div class="front-title">目　　录</div>
+  <table class="toc">
+    {% for part in parts %}
+    <tr class="part">
+      <td class="t">{{ part.label }}</td>
+      <td class="dots"></td>
+      <td class="pg" data-href="#{{ part.id }}"></td>
+    </tr>
+    {% for work in part.works %}
+    <tr class="work">
+      <td class="t"><span class="mark">{% if work.required %}◆{% endif %}</span>{{ work.title }}</td>
+      <td class="dots"></td>
+      <td class="pg" data-href="#{{ work.anchor }}"></td>
+    </tr>
+    {% endfor %}
+    {% endfor %}
+    <tr class="part">
+      <td class="t">附录　高考必背篇目索引</td>
+      <td class="dots"></td>
+      <td class="pg" data-href="#appendix-required"></td>
+    </tr>
+    <tr class="part">
+      <td class="t">附录　参考书目与网站</td>
+      <td class="dots"></td>
+      <td class="pg" data-href="#appendix-biblio"></td>
+    </tr>
+  </table>
+</section>
+
+<!-- ======================= 正文 ======================= -->
+{% for part in parts %}
+<section class="part-title" id="{{ part.id }}">
+  <div class="num">PART {{ "%02d"|format(loop.index) }}</div>
+  <h1>{{ part.label }}</h1>
+  <div class="rule"></div>
+  <div class="desc">收录 {{ part.works|length }} 篇{% set req = part.works|selectattr("required")|list %}　其中高考必背 {{ req|length }} 篇</div>
+</section>
+
+{% for work in part.works %}
+<article class="piece{% if work.genre in ['诗', '词', '曲'] %} poem{% endif %}{% if work.genre in ['诗'] and work.pairs and (work.pairs|length > 24) %} long{% endif %}" id="{{ work.anchor }}">
+  <header class="piece-head">
+    <div class="kicker">{{ work.volume }}{% if work.unit %} · {{ work.unit }}{% endif %}</div>
+    <h2>{{ work.title }}</h2>
+    <div class="byline">{{ work.author }}{% if work.dynasty %}（{{ work.dynasty }}）{% endif %}{% if work.source %}　{{ work.source }}{% endif %}</div>
+    <div class="tags">
+      {% if work.required %}<span>◆ 高考必背</span><span class="sep">·</span>{% endif %}
+      <span>{{ work.genre }}</span>
+      {% if work.scope %}<span class="sep">·</span><span>背诵范围：{{ work.scope }}</span>{% endif %}
+    </div>
+  </header>
+
+  {% if work.intro %}
+  <p class="intro"><span class="label">题解</span>{{ work.intro }}</p>
+  {% endif %}
+
+  {% if work.pairs %}
+  <div class="pairs">
+    {% for pair in work.pairs %}
+    <div class="pair">
+      <div class="orig">{{ pair.orig|render_orig }}</div>
+      <div class="trans"><span class="mark"></span>{{ pair.trans|e }}</div>
+    </div>
+    {% endfor %}
+  </div>
+  {% else %}
+  <p class="intro"><span class="label">待补</span>本篇内容正在整理中。</p>
+  {% endif %}
+</article>
+{% endfor %}
+{% endfor %}
+
+<!-- ======================= 附录一 ======================= -->
+<section class="appendix" id="appendix-required">
+  <h1>附录一　高考必背篇目索引</h1>
+  <p class="lead">依据《普通高中语文课程标准（2017年版2020年修订）》古诗文背诵推荐篇目整理。方框供背诵打卡使用；页码为本书正文页码。</p>
+  <table class="checklist">
+    <thead>
+      <tr><th></th><th>篇目</th><th>作者 / 出处</th><th>册次</th><th>页码</th></tr>
+    </thead>
+    <tbody>
+      {% for part in parts %}
+      {% set reqs = part.works|selectattr("required")|list %}
+      {% if reqs %}
+      <tr class="group"><td colspan="5">{{ part.label }}</td></tr>
+      {% for work in reqs %}
+      <tr>
+        <td class="box">□</td>
+        <td>{{ work.title }}</td>
+        <td>{{ work.author }}</td>
+        <td>{{ work.volume }}</td>
+        <td class="pg"><a href="#{{ work.anchor }}"></a></td>
+      </tr>
+      {% endfor %}
+      {% endif %}
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================= 附录二 ======================= -->
+<section class="appendix" id="appendix-biblio">
+  <h1>附录二　参考书目与网站</h1>
+  <p class="lead">原文以教材与通行整理本为主，译文、注释为本书新撰。以下资料供读者进一步查考。</p>
+  <div class="biblio">
+    <p>［1］中华人民共和国教育部．普通高中语文课程标准（2017年版2020年修订）［S］．北京：人民教育出版社，2020．</p>
+    <p>［2］人民教育出版社课程教材研究所．普通高中教科书·语文（必修上册、必修下册、选择性必修上册、选择性必修中册、选择性必修下册）［M］．北京：人民教育出版社，2019—2021．</p>
+    <p>［3］中华书局编辑部．十三经注疏（清嘉庆刊本）［M］．北京：中华书局，2009．</p>
+    <p>［4］司马迁．史记（点校本二十四史修订本）［M］．北京：中华书局，2014．</p>
+    <p>［5］班固．汉书（点校本二十四史修订本）［M］．北京：中华书局，2013．</p>
+    <p>［6］萧统编，李善注．文选［M］．上海：上海古籍出版社，1986．</p>
+    <p>［7］郭庆藩．庄子集释［M］．北京：中华书局，2013．</p>
+    <p>［8］王先谦．荀子集解［M］．北京：中华书局，2013．</p>
+    <p>［9］朱熹．四书章句集注［M］．北京：中华书局，2011．</p>
+    <p>［10］彭定求等编．全唐诗［M］．北京：中华书局，1960．</p>
+    <p>［11］唐圭璋编．全宋词［M］．北京：中华书局，1965．</p>
+    <p>［12］古诗文网（www.gushiwen.cn）：原文、注释与今译参校；译文为本书自撰，不直接移录。</p>
+    <p>［13］汉典（www.zdic.net）：字音、字形与词义参校。</p>
+    <p>［14］中国哲学书电子化计划（ctext.org）：先秦两汉典籍异文参校。</p>
+    <p>［15］维基文库（zh.wikisource.org）：公共领域古籍原文参校。</p>
+  </div>
+  <p class="small" style="margin-top:10mm; text-indent:0;">说明：古籍原文属公共领域；本书译文、注释、题解及版式由编者整理撰写。引用本书内容请注明出处。PDF 中嵌入的思源宋体、霞鹜文楷均依 SIL Open Font License 授权使用。</p>
+</section>
+
+<!-- ======================= 版权页 ======================= -->
+<section class="colophon">
+  <div class="mark">高中古诗文对照译注</div>
+  <div class="line"></div>
+  <p>部编版高中语文全五册 · 新课标七十二篇</p>
+  <p>共 {{ total_works }} 篇　{{ total_pairs }} 组对照</p>
+  <p>纯白背景 · A4 打印版</p>
+  <div class="line"></div>
+  <p>编　者：JackPeng</p>
+  <p>2026 年 12 月</p>
+  <p style="margin-top:8mm; font-size:8pt; color:#666;">本书仅供学习使用</p>
+</section>
+
+<script src="../assets/vendor/paged.polyfill.js"></script>
+</body>
+</html>

@@ -1,0 +1,898 @@
+# 本书篇目总表（按统编版教材顺序编排）
+# required: 是否属于新课标高中古诗文背诵推荐篇目（72篇）
+# scope: 该篇在72篇中的背诵范围；空表示全篇
+# source_hint: 用于从底稿数据中检索的标题/作者提示
+
+- id: fuyi
+  title: 芣苢
+  author: 《诗经·周南》
+  dynasty: 先秦
+  source: 《诗经》
+  volume: 必修上册
+  unit: 第二单元
+  genre: 诗
+  required: false
+
+- id: chayangge
+  title: 插秧歌
+  author: 杨万里
+  dynasty: 宋
+  source: 《诚斋集》
+  volume: 必修上册
+  unit: 第二单元
+  genre: 诗
+  required: false
+
+- id: duangexing
+  title: 短歌行
+  author: 曹操
+  dynasty: 汉末
+  source: 《乐府诗集》
+  volume: 必修上册
+  unit: 第三单元
+  genre: 诗
+  required: true
+
+- id: guiyuantianju
+  title: 归园田居（其一）
+  author: 陶渊明
+  dynasty: 东晋
+  source: 《陶渊明集》
+  volume: 必修上册
+  unit: 第三单元
+  genre: 诗
+  required: true
+
+- id: mengyoutianmu
+  title: 梦游天姥吟留别
+  author: 李白
+  dynasty: 唐
+  source: 《李太白全集》
+  volume: 必修上册
+  unit: 第三单元
+  genre: 诗
+  required: true
+
+- id: denggao
+  title: 登高
+  author: 杜甫
+  dynasty: 唐
+  source: 《杜诗详注》
+  volume: 必修上册
+  unit: 第三单元
+  genre: 诗
+  required: true
+
+- id: pipaxing
+  title: 琵琶行并序
+  author: 白居易
+  dynasty: 唐
+  source: 《白氏长庆集》
+  volume: 必修上册
+  unit: 第三单元
+  genre: 诗
+  required: true
+
+- id: niannujiao_chibi
+  title: 念奴娇·赤壁怀古
+  author: 苏轼
+  dynasty: 宋
+  source: 《东坡乐府》
+  volume: 必修上册
+  unit: 第三单元
+  genre: 词
+  required: true
+
+- id: yongyule_jingkou
+  title: 永遇乐·京口北固亭怀古
+  author: 辛弃疾
+  dynasty: 宋
+  source: 《稼轩长短句》
+  volume: 必修上册
+  unit: 第三单元
+  genre: 词
+  required: true
+
+- id: shengshengman
+  title: 声声慢（寻寻觅觅）
+  author: 李清照
+  dynasty: 宋
+  source: 《漱玉词》
+  volume: 必修上册
+  unit: 第三单元
+  genre: 词
+  required: true
+
+- id: quanxue
+  title: 劝学
+  author: 荀子
+  dynasty: 先秦
+  source: 《荀子》
+  volume: 必修上册
+  unit: 第六单元
+  genre: 文
+  required: true
+  scope: 学不可以已……用心躁也
+
+- id: shishuo
+  title: 师说
+  author: 韩愈
+  dynasty: 唐
+  source: 《昌黎先生集》
+  volume: 必修上册
+  unit: 第六单元
+  genre: 文
+  required: true
+
+- id: chibifu
+  title: 赤壁赋
+  author: 苏轼
+  dynasty: 宋
+  source: 《苏轼文集》
+  volume: 必修上册
+  unit: 第七单元
+  genre: 赋
+  required: true
+
+- id: dengtaishanji
+  title: 登泰山记
+  author: 姚鼐
+  dynasty: 清
+  source: 《惜抱轩诗文集》
+  volume: 必修上册
+  unit: 第七单元
+  genre: 文
+  required: true
+
+- id: jingnv
+  title: 静女
+  author: 《诗经·邶风》
+  dynasty: 先秦
+  source: 《诗经》
+  volume: 必修上册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: shejiangcaifurong
+  title: 涉江采芙蓉
+  author: 《古诗十九首》
+  dynasty: 汉
+  source: 《文选》
+  volume: 必修上册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: yumeiren
+  title: 虞美人（春花秋月何时了）
+  author: 李煜
+  dynasty: 五代
+  source: 《南唐二主词》
+  volume: 必修上册
+  unit: 古诗词诵读
+  genre: 词
+  required: true
+
+- id: queqiaoxian
+  title: 鹊桥仙（纤云弄巧）
+  author: 秦观
+  dynasty: 宋
+  source: 《淮海居士长短句》
+  volume: 必修上册
+  unit: 古诗词诵读
+  genre: 词
+  required: true
+
+- id: zilu
+  title: 子路、曾皙、冉有、公西华侍坐
+  author: 《论语》
+  dynasty: 先秦
+  source: 《论语·先进》
+  volume: 必修下册
+  unit: 第一单元
+  genre: 文
+  required: true
+
+- id: qihenggong
+  title: 齐桓晋文之事
+  author: 《孟子》
+  dynasty: 先秦
+  source: 《孟子·梁惠王上》
+  volume: 必修下册
+  unit: 第一单元
+  genre: 文
+  required: false
+
+- id: paodingjieniu
+  title: 庖丁解牛
+  author: 《庄子》
+  dynasty: 先秦
+  source: 《庄子·养生主》
+  volume: 必修下册
+  unit: 第一单元
+  genre: 文
+  required: false
+
+- id: zhuzhiwu
+  title: 烛之武退秦师
+  author: 《左传》
+  dynasty: 先秦
+  source: 《左传·僖公三十年》
+  volume: 必修下册
+  unit: 第一单元
+  genre: 文
+  required: false
+
+- id: hongmenyan
+  title: 鸿门宴
+  author: 司马迁
+  dynasty: 汉
+  source: 《史记·项羽本纪》
+  volume: 必修下册
+  unit: 第一单元
+  genre: 文
+  required: false
+
+- id: edouyuan
+  title: 窦娥冤（节选）
+  author: 关汉卿
+  dynasty: 元
+  source: 《窦娥冤》
+  volume: 必修下册
+  unit: 第二单元
+  genre: 曲
+  required: false
+
+- id: jianzhukeshu
+  title: 谏逐客书
+  author: 李斯
+  dynasty: 秦
+  source: 《史记·李斯列传》
+  volume: 必修下册
+  unit: 第五单元
+  genre: 文
+  required: true
+
+- id: yuqishu
+  title: 与妻书
+  author: 林觉民
+  dynasty: 近代
+  source: 《林觉民集》
+  volume: 必修下册
+  unit: 第五单元
+  genre: 文
+  required: false
+
+- id: cuzhi
+  title: 促织
+  author: 蒲松龄
+  dynasty: 清
+  source: 《聊斋志异》
+  volume: 必修下册
+  unit: 第六单元
+  genre: 文
+  required: false
+
+- id: jiantai
+  title: 谏太宗十思疏
+  author: 魏征
+  dynasty: 唐
+  source: 《贞观政要》
+  volume: 必修下册
+  unit: 第八单元
+  genre: 文
+  required: true
+
+- id: dasima
+  title: 答司马谏议书
+  author: 王安石
+  dynasty: 宋
+  source: 《临川先生文集》
+  volume: 必修下册
+  unit: 第八单元
+  genre: 文
+  required: true
+
+- id: epanggong
+  title: 阿房宫赋
+  author: 杜牧
+  dynasty: 唐
+  source: 《樊川文集》
+  volume: 必修下册
+  unit: 第八单元
+  genre: 赋
+  required: true
+
+- id: liuguolun
+  title: 六国论
+  author: 苏洵
+  dynasty: 宋
+  source: 《嘉祐集》
+  volume: 必修下册
+  unit: 第八单元
+  genre: 文
+  required: true
+
+- id: dengyueyanglou
+  title: 登岳阳楼
+  author: 杜甫
+  dynasty: 唐
+  source: 《杜诗详注》
+  volume: 必修下册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: guizhixiang
+  title: 桂枝香·金陵怀古
+  author: 王安石
+  dynasty: 宋
+  source: 《临川先生文集》
+  volume: 必修下册
+  unit: 古诗词诵读
+  genre: 词
+  required: true
+
+- id: niannujiao_dongting
+  title: 念奴娇·过洞庭
+  author: 张孝祥
+  dynasty: 宋
+  source: 《于湖居士文集》
+  volume: 必修下册
+  unit: 古诗词诵读
+  genre: 词
+  required: true
+
+- id: youyuan
+  title: 游园（【皂罗袍】）
+  author: 汤显祖
+  dynasty: 明
+  source: 《牡丹亭》
+  volume: 必修下册
+  unit: 古诗词诵读
+  genre: 曲
+  required: false
+
+- id: lunyushier
+  title: 《论语》十二章
+  author: 《论语》
+  dynasty: 先秦
+  source: 《论语》
+  volume: 选择性必修上册
+  unit: 第二单元
+  genre: 文
+  required: true
+
+- id: daxue
+  title: 大学之道
+  author: 《礼记》
+  dynasty: 先秦
+  source: 《礼记·大学》
+  volume: 选择性必修上册
+  unit: 第二单元
+  genre: 文
+  required: true
+  scope: 古之欲明明德于天下者……壹是皆以修身为本（课标补充范围另见“大学”篇）
+
+- id: renji
+  title: 人皆有不忍人之心
+  author: 《孟子》
+  dynasty: 先秦
+  source: 《孟子·公孙丑上》
+  volume: 选择性必修上册
+  unit: 第二单元
+  genre: 文
+  required: false
+
+- id: laozisizhang
+  title: 《老子》四章
+  author: 老子
+  dynasty: 先秦
+  source: 《老子》
+  volume: 选择性必修上册
+  unit: 第二单元
+  genre: 文
+  required: true
+  scope: 第十一、二十四、三十三、六十四章
+
+- id: wushizhihu
+  title: 五石之瓠
+  author: 《庄子》
+  dynasty: 先秦
+  source: 《庄子·逍遥游》
+  volume: 选择性必修上册
+  unit: 第二单元
+  genre: 文
+  required: false
+
+- id: jianai
+  title: 兼爱
+  author: 《墨子》
+  dynasty: 先秦
+  source: 《墨子·兼爱》
+  volume: 选择性必修上册
+  unit: 第二单元
+  genre: 文
+  required: false
+
+- id: wuyi
+  title: 无衣
+  author: 《诗经·秦风》
+  dynasty: 先秦
+  source: 《诗经》
+  volume: 选择性必修上册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: chunjianghuayueye
+  title: 春江花月夜
+  author: 张若虚
+  dynasty: 唐
+  source: 《全唐诗》
+  volume: 选择性必修上册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: jiangjinjiu
+  title: 将进酒
+  author: 李白
+  dynasty: 唐
+  source: 《李太白全集》
+  volume: 选择性必修上册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: jiangchengzi
+  title: 江城子·乙卯正月二十日夜记梦
+  author: 苏轼
+  dynasty: 宋
+  source: 《东坡乐府》
+  volume: 选择性必修上册
+  unit: 古诗词诵读
+  genre: 词
+  required: true
+
+- id: quyuanliezhuan
+  title: 屈原列传
+  author: 司马迁
+  dynasty: 汉
+  source: 《史记·屈原贾生列传》
+  volume: 选择性必修中册
+  unit: 第三单元
+  genre: 文
+  required: true
+  scope: 屈平疾王听之不聪也……虽与日月争光可也
+
+- id: suwuzhuan
+  title: 苏武传
+  author: 班固
+  dynasty: 汉
+  source: 《汉书·李广苏建传》
+  volume: 选择性必修中册
+  unit: 第三单元
+  genre: 文
+  required: false
+
+- id: guoqinlun
+  title: 过秦论
+  author: 贾谊
+  dynasty: 汉
+  source: 《新书》
+  volume: 选择性必修中册
+  unit: 第三单元
+  genre: 文
+  required: true
+
+- id: lingquanzhuanxu
+  title: 五代史伶官传序
+  author: 欧阳修
+  dynasty: 宋
+  source: 《新五代史》
+  volume: 选择性必修中册
+  unit: 第三单元
+  genre: 文
+  required: true
+
+- id: yangexing
+  title: 燕歌行并序
+  author: 高适
+  dynasty: 唐
+  source: 《高常侍集》
+  volume: 选择性必修中册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: liping
+  title: 李凭箜篌引
+  author: 李贺
+  dynasty: 唐
+  source: 《李长吉歌诗》
+  volume: 选择性必修中册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: jinse
+  title: 锦瑟
+  author: 李商隐
+  dynasty: 唐
+  source: 《李义山诗集》
+  volume: 选择性必修中册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: shufen
+  title: 书愤
+  author: 陆游
+  dynasty: 宋
+  source: 《剑南诗稿》
+  volume: 选择性必修中册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: meng
+  title: 氓
+  author: 《诗经·卫风》
+  dynasty: 先秦
+  source: 《诗经》
+  volume: 选择性必修下册
+  unit: 第一单元
+  genre: 诗
+  required: false
+
+- id: lisao
+  title: 离骚（节选）
+  author: 屈原
+  dynasty: 先秦
+  source: 《楚辞》
+  volume: 选择性必修下册
+  unit: 第一单元
+  genre: 诗
+  required: true
+  scope: 帝高阳之苗裔兮……来吾道夫先路
+
+- id: kongque
+  title: 孔雀东南飞并序
+  author: 佚名
+  dynasty: 汉
+  source: 《玉台新咏》
+  volume: 选择性必修下册
+  unit: 第一单元
+  genre: 诗
+  required: false
+
+- id: shudaonan
+  title: 蜀道难
+  author: 李白
+  dynasty: 唐
+  source: 《李太白全集》
+  volume: 选择性必修下册
+  unit: 第一单元
+  genre: 诗
+  required: true
+
+- id: shuxiang
+  title: 蜀相
+  author: 杜甫
+  dynasty: 唐
+  source: 《杜诗详注》
+  volume: 选择性必修下册
+  unit: 第一单元
+  genre: 诗
+  required: true
+
+- id: wanghaichao
+  title: 望海潮（东南形胜）
+  author: 柳永
+  dynasty: 宋
+  source: 《乐章集》
+  volume: 选择性必修下册
+  unit: 第一单元
+  genre: 词
+  required: true
+
+- id: yangzhouman
+  title: 扬州慢（淮左名都）
+  author: 姜夔
+  dynasty: 宋
+  source: 《白石道人歌曲》
+  volume: 选择性必修下册
+  unit: 第一单元
+  genre: 词
+  required: true
+
+- id: chenqingbiao
+  title: 陈情表
+  author: 李密
+  dynasty: 晋
+  source: 《文选》
+  volume: 选择性必修下册
+  unit: 第三单元
+  genre: 文
+  required: true
+
+- id: xiangjixuan
+  title: 项脊轩志
+  author: 归有光
+  dynasty: 明
+  source: 《震川先生集》
+  volume: 选择性必修下册
+  unit: 第三单元
+  genre: 文
+  required: true
+
+- id: lanting
+  title: 兰亭集序
+  author: 王羲之
+  dynasty: 东晋
+  source: 《晋书·王羲之传》
+  volume: 选择性必修下册
+  unit: 第三单元
+  genre: 文
+  required: true
+
+- id: guiqulaici
+  title: 归去来兮辞并序
+  author: 陶渊明
+  dynasty: 东晋
+  source: 《陶渊明集》
+  volume: 选择性必修下册
+  unit: 第三单元
+  genre: 赋
+  required: true
+
+- id: zhongshu
+  title: 种树郭橐驼传
+  author: 柳宗元
+  dynasty: 唐
+  source: 《柳河东集》
+  volume: 选择性必修下册
+  unit: 第三单元
+  genre: 文
+  required: true
+
+- id: shizhongshan
+  title: 石钟山记
+  author: 苏轼
+  dynasty: 宋
+  source: 《苏轼文集》
+  volume: 选择性必修下册
+  unit: 第三单元
+  genre: 文
+  required: true
+
+- id: nixinglunan
+  title: 拟行路难（其四）
+  author: 鲍照
+  dynasty: 南朝宋
+  source: 《鲍参军集》
+  volume: 选择性必修下册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: kezhi
+  title: 客至
+  author: 杜甫
+  dynasty: 唐
+  source: 《杜诗详注》
+  volume: 选择性必修下册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: dengkuaige
+  title: 登快阁
+  author: 黄庭坚
+  dynasty: 宋
+  source: 《山谷诗集注》
+  volume: 选择性必修下册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+- id: linan
+  title: 临安春雨初霁
+  author: 陆游
+  dynasty: 宋
+  source: 《剑南诗稿》
+  volume: 选择性必修下册
+  unit: 古诗词诵读
+  genre: 诗
+  required: true
+
+# ———————— 新课标72篇补充篇目 ————————
+
+- id: baorenanshu
+  title: 报任安书（节选）
+  author: 司马迁
+  dynasty: 汉
+  source: 《汉书·司马迁传》
+  volume: 课标补充
+  unit: 必修
+  genre: 文
+  required: true
+  scope: 古者富贵而名摩灭……难为俗人言也
+
+- id: liyun
+  title: 礼运（节选）
+  author: 《礼记》
+  dynasty: 先秦
+  source: 《礼记·礼运》
+  volume: 课标补充
+  unit: 必修
+  genre: 文
+  required: true
+  scope: 大道之行也……是谓大同
+
+- id: laozibazhang
+  title: 《老子》八章
+  author: 老子
+  dynasty: 先秦
+  source: 《老子》
+  volume: 课标补充
+  unit: 选修
+  genre: 文
+  required: true
+  scope: 第八、十二、十五、二十二、二十四、二十七、三十三、八十一章
+
+- id: jishi
+  title: 季氏将伐颛臾
+  author: 《论语》
+  dynasty: 先秦
+  source: 《论语·季氏》
+  volume: 课标补充
+  unit: 选修
+  genre: 文
+  required: true
+
+- id: daxue_bu
+  title: 大学（节选）
+  author: 《礼记》
+  dynasty: 先秦
+  source: 《礼记·大学》
+  volume: 课标补充
+  unit: 选修
+  genre: 文
+  required: true
+  scope: 古之欲明明德于天下者……壹是皆以修身为本
+
+- id: zhongyong
+  title: 中庸（节选）
+  author: 《礼记》
+  dynasty: 先秦
+  source: 《礼记·中庸》
+  volume: 课标补充
+  unit: 选修
+  genre: 文
+  required: true
+  scope: 喜怒哀乐之未发……万物育焉；博学之……人十能之，己千之
+
+- id: mengziyize
+  title: 《孟子》一则
+  author: 《孟子》
+  dynasty: 先秦
+  source: 《孟子·公孙丑上》
+  volume: 课标补充
+  unit: 选修
+  genre: 文
+  required: true
+  scope: 敢问夫子恶乎长……则不能也
+
+- id: xiaoyaoyou
+  title: 逍遥游（节选）
+  author: 《庄子》
+  dynasty: 先秦
+  source: 《庄子·逍遥游》
+  volume: 课标补充
+  unit: 选修
+  genre: 文
+  required: true
+  scope: 惠子谓庄子曰……则夫子犹有蓬之心也夫
+
+- id: tengwangge
+  title: 滕王阁序
+  author: 王勃
+  dynasty: 唐
+  source: 《王子安集》
+  volume: 课标补充
+  unit: 选修
+  genre: 文
+  required: true
+
+- id: huanggang
+  title: 黄冈竹楼记
+  author: 王禹偁
+  dynasty: 宋
+  source: 《小畜集》
+  volume: 课标补充
+  unit: 选修
+  genre: 文
+  required: true
+
+- id: shangshumi
+  title: 上枢密韩太尉书
+  author: 苏辙
+  dynasty: 宋
+  source: 《栾城集》
+  volume: 课标补充
+  unit: 选修
+  genre: 文
+  required: true
+
+- id: wenlun
+  title: 古代文论选段
+  author: 毛亨 等
+  dynasty: 先秦至清
+  source: 《毛诗序》等
+  volume: 课标补充
+  unit: 选修
+  genre: 文
+  required: true
+
+- id: shanjuqiuming
+  title: 山居秋暝
+  author: 王维
+  dynasty: 唐
+  source: 《王右丞集》
+  volume: 课标补充
+  unit: 选修
+  genre: 诗
+  required: true
+
+- id: pusaman_wen
+  title: 菩萨蛮（小山重叠金明灭）
+  author: 温庭筠
+  dynasty: 唐
+  source: 《花间集》
+  volume: 课标补充
+  unit: 选修
+  genre: 词
+  required: true
+
+- id: sumuzhe
+  title: 苏幕遮（燎沉香）
+  author: 周邦彦
+  dynasty: 宋
+  source: 《清真集》
+  volume: 课标补充
+  unit: 选修
+  genre: 词
+  required: true
+
+- id: heixinlang
+  title: 贺新郎（国脉微如缕）
+  author: 刘克庄
+  dynasty: 宋
+  source: 《后村长短句》
+  volume: 课标补充
+  unit: 选修
+  genre: 词
+  required: true
+
+- id: changting
+  title: 长亭送别（【正宫】【端正好】）
+  author: 王实甫
+  dynasty: 元
+  source: 《西厢记》
+  volume: 课标补充
+  unit: 选修
+  genre: 曲
+  required: true
+
+- id: chaotianzi
+  title: 朝天子·咏喇叭
+  author: 王磐
+  dynasty: 明
+  source: 《王西楼乐府》
+  volume: 课标补充
+  unit: 选修
+  genre: 曲
+  required: true
