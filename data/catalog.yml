@@ -867,6 +867,26 @@
   genre: 词
   required: true
 
+- id: pusaman_zaokou
+  title: 菩萨蛮·书江西造口壁
+  author: 辛弃疾
+  dynasty: 宋
+  source: 《稼轩长短句》
+  volume: 课标补充
+  unit: 选修
+  genre: 词
+  required: true
+
+- id: qingyuan
+  title: 青玉案·元夕
+  author: 辛弃疾
+  dynasty: 宋
+  source: 《稼轩长短句》
+  volume: 课标补充
+  unit: 选修
+  genre: 词
+  required: true
+
 - id: heixinlang
   title: 贺新郎（国脉微如缕）
   author: 刘克庄

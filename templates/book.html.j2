@@ -123,7 +123,7 @@
 <!-- ======================= 附录一 ======================= -->
 <section class="appendix" id="appendix-required">
   <h1>附录一　高考必背篇目索引</h1>
-  <p class="lead">依据《普通高中语文课程标准（2017年版2020年修订）》古诗文背诵推荐篇目整理。方框供背诵打卡使用；页码为本书正文页码。</p>
+  <p class="lead">依据《普通高中语文课程标准（2017年版2020年修订）》古诗文背诵推荐篇目整理。方框供背诵打卡使用；页码为本书正文页码。教材中的《大学之道》《老子》四章分别并入《大学》《老子》八章，索引不重复列出。</p>
   <table class="checklist">
     <thead>
       <tr><th></th><th>篇目</th><th>作者 / 出处</th><th>册次</th><th>页码</th></tr>
@@ -134,6 +134,7 @@
       {% if reqs %}
       <tr class="group"><td colspan="5">{{ part.label }}</td></tr>
       {% for work in reqs %}
+      {% if work.id not in ["daxue", "laozisizhang"] %}
       <tr>
         <td class="box">□</td>
         <td>{{ work.title }}</td>
@@ -141,6 +142,7 @@
         <td>{{ work.volume }}</td>
         <td class="pg"><a href="#{{ work.anchor }}"></a></td>
       </tr>
+      {% endif %}
       {% endfor %}
       {% endif %}
       {% endfor %}
