@@ -10,3 +10,6 @@ dist/book_sub.pdf
 __pycache__/
 *.pyc
 .venv/
+
+dist/book_*.html
+dist/book_*.pdf

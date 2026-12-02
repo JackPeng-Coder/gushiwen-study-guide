@@ -24,22 +24,22 @@
 
 @page {
   size: A4;
-  margin: 19mm 20mm 17mm 20mm;
+  margin: 16mm 14mm 14mm 14mm;
   @top-left {
     content: "高中古诗文对照译注";
     font-family: "SourceSerif", "SimSun", serif;
-    font-size: 7.8pt;
+    font-size: 7pt;
     color: #444;
     vertical-align: bottom;
-    padding-bottom: 2mm;
+    padding-bottom: 1.5mm;
   }
   @top-right {
     content: string(piecetitle);
     font-family: "SourceSerif", "SimSun", serif;
-    font-size: 7.8pt;
+    font-size: 7pt;
     color: #444;
     vertical-align: bottom;
-    padding-bottom: 2mm;
+    padding-bottom: 1.5mm;
   }
   @bottom-center {
     content: none;
@@ -76,8 +76,8 @@ body {
   background: #fff;
   color: #111;
   font-family: "SourceSerif", "SimSun", serif;
-  font-size: 10.5pt;
-  line-height: 1.65;
+  font-size: 10pt;
+  line-height: 1.6;
   text-align: justify;
   hyphens: none;
 }
@@ -87,7 +87,7 @@ body {
   page: cover;
   height: 297mm;
   box-sizing: border-box;
-  padding: 55mm 28mm 26mm;
+  padding: 45mm 26mm 24mm;
   position: relative;
   break-after: page;
   background: #fff;
@@ -105,17 +105,17 @@ body {
   margin-bottom: 8mm;
 }
 .cover h1 {
-  font-size: 37pt;
-  line-height: 1.28;
+  font-size: 34pt;
+  line-height: 1.25;
   font-weight: 700;
   letter-spacing: 0.10em;
   margin: 0;
 }
 .cover .sub {
-  font-size: 14pt;
+  font-size: 13pt;
   line-height: 1.8;
-  letter-spacing: 0.16em;
-  margin-top: 9mm;
+  letter-spacing: 0.15em;
+  margin-top: 7mm;
   color: #222;
 }
 .cover .rule {
@@ -125,11 +125,11 @@ body {
 }
 .cover .note {
   position: absolute;
-  left: 28mm;
-  right: 28mm;
-  bottom: 30mm;
-  font-size: 9pt;
-  line-height: 1.9;
+  left: 26mm;
+  right: 26mm;
+  bottom: 26mm;
+  font-size: 8.5pt;
+  line-height: 1.8;
   color: #333;
 }
 .cover .note .row {
@@ -178,9 +178,9 @@ body {
 .toc {
   width: 100%;
   border-collapse: collapse;
-  font-size: 10pt;
-  line-height: 1.5;
-  margin-top: 2mm;
+  font-size: 9.2pt;
+  line-height: 1.4;
+  margin-top: 1mm;
   table-layout: fixed;
   break-inside: auto;
 }
@@ -188,16 +188,16 @@ body {
   break-inside: avoid;
 }
 .toc td {
-  padding: 1.55mm 0;
+  padding: 1.0mm 0;
   vertical-align: bottom;
   text-align: left;
   text-align-last: auto;
 }
 .toc .part td {
   font-weight: 700;
-  font-size: 10.5pt;
-  padding-top: 5.5mm;
-  padding-bottom: 1.2mm;
+  font-size: 9.6pt;
+  padding-top: 4mm;
+  padding-bottom: 0.8mm;
   border-bottom: 0.4pt solid #bbb;
 }
 .toc .t {
@@ -243,120 +243,177 @@ body {
 
 /* ---------- 编章 ---------- */
 .part-title {
-  page: part;
   break-before: page;
-  break-after: page;
-  padding-top: 58mm;
+  break-after: auto;
+  padding-top: 6mm;
+  margin-bottom: 7mm;
   text-align: center;
 }
 .part-title .num {
-  font-size: 10pt;
-  letter-spacing: 0.4em;
-  color: #444;
-  margin-bottom: 8mm;
+  font-size: 8pt;
+  letter-spacing: 0.32em;
+  color: #555;
+  margin-bottom: 3mm;
 }
 .part-title h1 {
-  font-size: 27pt;
+  font-size: 20pt;
   font-weight: 700;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.18em;
   margin: 0;
 }
 .part-title .rule {
-  width: 36mm;
-  border-top: 0.8pt solid #111;
-  margin: 10mm auto 8mm;
+  width: 28mm;
+  border-top: 0.7pt solid #111;
+  margin: 4.5mm auto 3.5mm;
 }
 .part-title .desc {
-  font-size: 10pt;
-  color: #333;
-  line-height: 1.9;
+  font-size: 8.8pt;
+  color: #444;
+  line-height: 1.7;
 }
 
 /* ---------- 篇目 ---------- */
 .piece {
-  break-before: page;
-  counter-reset: footnote;
+  margin-top: 6mm;
+  padding-top: 5mm;
+  border-top: 0.4pt solid #ccc;
+}
+.part-title + .piece {
+  margin-top: 0;
+  padding-top: 0;
+  border-top: none;
+}
+.piece-start {
+  break-inside: avoid;
 }
 .piece-head {
   text-align: center;
-  margin: 0 0 7mm;
+  margin: 0 0 4mm;
+  break-after: avoid;
+  break-inside: avoid;
 }
 .piece-head .kicker {
-  font-size: 8.2pt;
-  letter-spacing: 0.16em;
-  color: #444;
-  margin-bottom: 3mm;
+  font-size: 7.2pt;
+  letter-spacing: 0.14em;
+  color: #555;
+  margin-bottom: 1.5mm;
 }
 .piece-head h2 {
-  font-size: 21pt;
+  font-size: 17pt;
   font-weight: 700;
-  letter-spacing: 0.08em;
-  line-height: 1.4;
+  letter-spacing: 0.06em;
+  line-height: 1.35;
   margin: 0;
   string-set: piecetitle content();
 }
 .piece-head .byline {
-  font-size: 10pt;
+  font-size: 9pt;
   color: #222;
-  margin-top: 3mm;
+  margin-top: 1.8mm;
 }
 .piece-head .tags {
-  font-size: 8pt;
-  letter-spacing: 0.10em;
+  font-size: 7.2pt;
+  letter-spacing: 0.08em;
   color: #444;
-  margin-top: 2.2mm;
+  margin-top: 1.4mm;
 }
 .piece-head .tags .sep {
   color: #999;
-  margin: 0 1.6mm;
+  margin: 0 1.4mm;
 }
 .piece-head .scope {
-  font-size: 8pt;
+  font-size: 7.2pt;
   color: #333;
-  margin-top: 1.8mm;
+  margin-top: 1.2mm;
 }
 
 .intro {
-  font-size: 9.2pt;
-  line-height: 1.8;
+  font-size: 8.8pt;
+  line-height: 1.65;
   color: #222;
-  border-left: 1.4pt solid #111;
-  padding: 0 0 0 3.6mm;
-  margin: 0 0 7mm;
+  border-left: 1.2pt solid #111;
+  padding: 0 0 0 3mm;
+  margin: 0 0 4mm;
   text-align: justify;
+  text-align-last: auto;
 }
 .intro .label {
   font-weight: 700;
   margin-right: 0.4em;
 }
 
-/* 正文对照 */
+/* 正文对照：左文右注 */
 .pairs {
   margin: 0;
 }
 .pair {
-  margin: 0 0 2.7mm;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 54mm;
+  column-gap: 4mm;
+  align-items: start;
+  margin: 0 0 0.8mm;
   break-inside: avoid;
 }
-.pair .orig {
-  font-size: 14pt;
-  line-height: 1.55;
-  font-weight: 400;
-  letter-spacing: 0.025em;
+.pair-main {
+  min-width: 0;
+}
+.pair-notes {
+  border-left: 0.4pt solid #ddd;
+  padding-left: 2.4mm;
+  font-family: "WenKai", "KaiTi", "STKaiti", serif;
+  font-size: 7.1pt;
+  line-height: 1.45;
+  color: #444;
+  text-align: left;
+  text-align-last: auto;
+}
+.pair-notes.empty {
+  border-left: none;
+}
+.sidenote {
+  display: flex;
+  gap: 1.2mm;
+  margin-bottom: 0.6mm;
+  break-inside: avoid;
+}
+.sidenote .n {
+  flex: 0 0 4mm;
+  text-align: right;
+  color: #666;
+  font-size: 6.6pt;
+}
+.sidenote .t {
+  flex: 1;
+  min-width: 0;
+}
+.note-ref {
+  font-size: 6.2pt;
+  vertical-align: super;
+  line-height: 0;
+  margin-left: 0.1em;
   color: #111;
+}
+
+.pair .orig {
+  font-size: 11.2pt;
+  line-height: 1.45;
+  font-weight: 400;
+  letter-spacing: 0.01em;
+  color: #111;
+  text-align: justify;
   text-align-last: auto;
 }
 .pair .trans {
-  font-size: 9pt;
-  line-height: 1.65;
+  font-size: 8pt;
+  line-height: 1.45;
   color: #333;
-  margin-top: 0.15mm;
+  margin-top: 0;
   text-align: justify;
   text-align-last: auto;
   font-family: "WenKai", "KaiTi", "STKaiti", serif;
 }
 .pair .trans .mark {
-  font-size: 7.2pt;
+  font-size: 6.8pt;
   color: #777;
   margin-right: 0.35em;
 }
@@ -364,63 +421,33 @@ body {
   content: "译";
 }
 .poem .pair {
-  margin-bottom: 4.2mm;
-  text-align: center;
+  margin-bottom: 1.0mm;
+}
+.poem .pair-main {
+  text-align: left;
 }
 .poem .pair .orig {
-  font-size: 15pt;
-  line-height: 1.55;
-  letter-spacing: 0.06em;
-  text-align: center;
-  text-align-last: center;
+  font-size: 12.2pt;
+  line-height: 1.45;
+  letter-spacing: 0.03em;
+  text-align: left;
+  text-align-last: left;
 }
 .poem .pair .trans {
-  text-align: center;
-  text-align-last: center;
+  text-align: left;
+  text-align-last: left;
   color: #333;
 }
 .poem .pair .trans .mark {
   margin-right: 0.25em;
 }
 .poem.long .pair .orig {
-  font-size: 14.2pt;
+  font-size: 12pt;
 }
 
 /* 篇末 */
 .piece-end {
-  margin-top: 9mm;
-  text-align: center;
-  color: #888;
-  font-size: 8pt;
-  letter-spacing: 0.3em;
-}
-
-/* 脚注 */
-.footnote {
-  float: footnote;
-  font-size: 8pt;
-  line-height: 1.55;
-  color: #333;
-  text-align: justify;
-  font-family: "WenKai", "KaiTi", "STKaiti", serif;
-}
-::footnote-call {
-  content: counter(footnote);
-  font-size: 6.8pt;
-  vertical-align: super;
-  line-height: 0;
-  color: #111;
-}
-::footnote-marker {
-  font-size: 6.8pt;
-  color: #111;
-}
-@page {
-  @footnote {
-    border-top: 0.45pt solid #555;
-    padding-top: 2.2mm;
-    margin-top: 4mm;
-  }
+  display: none;
 }
 
 /* ---------- 附录 ---------- */
@@ -428,34 +455,34 @@ body {
   break-before: page;
 }
 .appendix h1 {
-  font-size: 20pt;
+  font-size: 18pt;
   text-align: center;
-  letter-spacing: 0.2em;
-  margin: 2mm 0 4mm;
+  letter-spacing: 0.18em;
+  margin: 2mm 0 3mm;
   string-set: piecetitle content();
 }
 .appendix .lead {
-  font-size: 9.5pt;
-  line-height: 1.8;
+  font-size: 8.8pt;
+  line-height: 1.65;
   color: #333;
-  margin: 0 0 7mm;
+  margin: 0 0 4mm;
   text-align: center;
 }
 .checklist {
   width: 100%;
   border-collapse: collapse;
-  font-size: 9.2pt;
-  line-height: 1.6;
+  font-size: 8.7pt;
+  line-height: 1.45;
 }
 .checklist th {
   text-align: left;
   font-weight: 700;
   border-bottom: 0.7pt solid #111;
-  padding: 2mm 1.5mm;
+  padding: 1.5mm 1.2mm;
 }
 .checklist td {
   border-bottom: 0.35pt solid #ccc;
-  padding: 1.55mm 1.5mm;
+  padding: 1.1mm 1.2mm;
   vertical-align: top;
 }
 .checklist td.box {
@@ -487,13 +514,13 @@ body {
 }
 .checklist .group td {
   font-weight: 700;
-  padding-top: 5mm;
+  padding-top: 3.5mm;
   border-bottom: 0.5pt solid #999;
 }
 .biblio p {
-  font-size: 9.5pt;
-  line-height: 1.9;
-  margin: 0 0 2.4mm;
+  font-size: 8.8pt;
+  line-height: 1.7;
+  margin: 0 0 1.6mm;
   text-indent: -1.2em;
   padding-left: 1.2em;
 }
@@ -548,5 +575,5 @@ tr, td {
 }
 .poem .pair .orig,
 .poem .pair .trans {
-  text-align-last: center;
+  text-align-last: left;
 }

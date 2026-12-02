@@ -54,6 +54,52 @@ def render_orig(text: str) -> str:
     return "".join(parts)
 
 
+def merge_prose(work: dict, target: int = 30) -> None:
+    """Merge sentence pairs into full-width lines for prose works."""
+    if work.get("genre") not in ("文", "赋"):
+        return
+    merged: list[dict] = []
+    current: dict | None = None
+    for pair in work.get("pairs") or []:
+        visible = len(re.sub(r"<[^>]+>", "", pair.get("orig_html", "")))
+        if current is not None and current["len"] + visible <= target:
+            current["orig_html"] += pair.get("orig_html", "")
+            current["trans"] += pair.get("trans", "")
+            current["side_notes"].extend(pair.get("side_notes") or [])
+            current["len"] += visible
+        else:
+            if current is not None:
+                merged.append(current)
+            current = {
+                "orig_html": pair.get("orig_html", ""),
+                "trans": pair.get("trans", ""),
+                "side_notes": list(pair.get("side_notes") or []),
+                "len": visible,
+            }
+    if current is not None:
+        merged.append(current)
+    work["pairs"] = merged
+
+
+def prepare_work(work: dict) -> None:
+    """Convert [[note]] markers into superscript refs + side-note lists."""
+    counter = 0
+    for pair in work.get("pairs") or []:
+        text = pair.get("orig", "")
+        parts: list[str] = []
+        notes: list[dict] = []
+        pos = 0
+        for match in re.finditer(r"\[\[(.+?)\]\]", text):
+            parts.append(html.escape(text[pos : match.start()]))
+            counter += 1
+            parts.append(f'<sup class="note-ref">{counter}</sup>')
+            notes.append({"n": counter, "text": match.group(1).strip()})
+            pos = match.end()
+        parts.append(html.escape(text[pos:]))
+        pair["orig_html"] = "".join(parts)
+        pair["side_notes"] = notes
+
+
 def load_catalog() -> list[dict]:
     raw = yaml.safe_load((DATA / "catalog.yml").read_text(encoding="utf-8"))
     return raw
@@ -105,6 +151,7 @@ def main() -> None:
         keep = {x.strip() for x in args.only.split(",") if x.strip()}
         catalog = [x for x in catalog if x["id"] in keep]
     parts = []
+    total_pairs = 0
     for item in catalog:
         if not parts or parts[-1]["name"] != item["volume"]:
             parts.append(
@@ -121,10 +168,13 @@ def main() -> None:
         work["has_content"] = bool(work.get("pairs"))
         work["required"] = bool(work.get("required"))
         work["anchor"] = f"w-{item['id']}"
+        if work.get("pairs"):
+            prepare_work(work)
+            total_pairs += len(work["pairs"])
+            merge_prose(work)
         parts[-1]["works"].append(work)
     missing = [w["id"] for p in parts for w in p["works"] if not w["has_content"]]
-    total_pairs = sum(len(w.get("pairs") or []) for p in parts for w in p["works"])
-    print(f"works: {len(catalog)}, with content: {len(catalog) - len(missing)}, pairs: {total_pairs}")
+    print(f"works: {len(catalog)}, with content: {len(catalog) - len(missing)}, sentence pairs: {total_pairs}")
     if missing:
         print("missing content:", ", ".join(missing))
 
