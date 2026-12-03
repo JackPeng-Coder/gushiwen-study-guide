@@ -81,6 +81,27 @@ def merge_prose(work: dict, target: int = 30) -> None:
     work["pairs"] = merged
 
 
+NOTE_PATTERNS = [
+    ("通假", r"通[“\"]|同[“\"]|通假|通：|同："),
+    ("古今异义", r"古今异义"),
+    ("活用", r"名词作|形容词作|意动|使动|活用|作动词|作状语"),
+    ("句式", r"宾语前置|状语后置|定语后置|被动|判断句|省略句|固定句式|倒装"),
+    ("典故", r"典故|语出|出自|化用"),
+    ("常识", r"古代|唐代|宋代|官职|科举|礼制|地名|年号|人名"),
+    ("默写", r"默写|易错|不要写作|读作"),
+]
+
+
+def label_note(text: str) -> str:
+    text = text.strip()
+    if text.startswith("【"):
+        return text
+    for label, pattern in NOTE_PATTERNS:
+        if re.search(pattern, text):
+            return f"【{label}】{text}"
+    return f"【重点】{text}"
+
+
 def prepare_work(work: dict) -> None:
     """Convert [[note]] markers into superscript refs + side-note lists."""
     counter = 0
@@ -93,7 +114,13 @@ def prepare_work(work: dict) -> None:
             parts.append(html.escape(text[pos : match.start()]))
             counter += 1
             parts.append(f'<sup class="note-ref">{counter}</sup>')
-            notes.append({"n": counter, "text": match.group(1).strip()})
+            note_text = label_note(match.group(1))
+            tag = ""
+            body = note_text
+            m = re.match(r"^【(.+?)】(.*)$", note_text)
+            if m:
+                tag, body = m.group(1), m.group(2)
+            notes.append({"n": counter, "tag": tag, "text": body})
             pos = match.end()
         parts.append(html.escape(text[pos:]))
         pair["orig_html"] = "".join(parts)

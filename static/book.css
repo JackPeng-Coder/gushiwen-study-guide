@@ -386,6 +386,11 @@ body {
   flex: 1;
   min-width: 0;
 }
+.sidenote .tag {
+  font-weight: 700;
+  color: #111;
+  font-size: 6.9pt;
+}
 .note-ref {
   font-size: 6.2pt;
   vertical-align: super;

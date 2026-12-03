@@ -15,11 +15,11 @@
 <div class="pair">
   <div class="pair-main">
     <div class="orig">{{ pair.orig_html|safe }}</div>
-    <div class="trans"><span class="mark"></span>{{ pair.trans|e }}</div>
+    <div class="trans">{{ pair.trans|e }}</div>
   </div>
   <aside class="pair-notes{% if not pair.side_notes %} empty{% endif %}">
     {% for note in pair.side_notes %}
-    <div class="sidenote"><span class="n">{{ note.n }}</span><span class="t">{{ note.text|e }}</span></div>
+    <div class="sidenote"><span class="n">{{ note.n }}</span><span class="t">{% if note.tag %}<span class="tag">【{{ note.tag }}】</span>{% endif %}{{ note.text|e }}</span></div>
     {% endfor %}
   </aside>
 </div>
@@ -30,7 +30,7 @@
   <div class="topline"></div>
   <div class="kicker">部编版高中语文 · 全五册</div>
   <h1>高中古诗文<br>对照译注</h1>
-  <div class="sub">新课标七十二篇 · 原文译文注释</div>
+  <div class="sub">新课标七十二篇 · 原文译文侧注</div>
   <div class="rule"></div>
   <div class="note">
     <div class="row"><span>必修上 · 必修下 · 选择性必修上中下</span><span>共 {{ total_works }} 篇</span></div>
@@ -118,15 +118,11 @@
     {% if work.intro %}
     <p class="intro"><span class="label">题解</span>{{ work.intro }}</p>
     {% endif %}
-
-    {% if work.pairs %}
-    {{ pair_block(work.pairs[0]) }}
-    {% endif %}
   </div>
 
-  {% if work.pairs and work.pairs|length > 1 %}
+  {% if work.pairs %}
   <div class="pairs">
-    {% for pair in work.pairs[1:] %}
+    {% for pair in work.pairs %}
     {{ pair_block(pair) }}
     {% endfor %}
   </div>
