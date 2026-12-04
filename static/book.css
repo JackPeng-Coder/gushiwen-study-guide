@@ -243,10 +243,12 @@ body {
 
 /* ---------- 编章 ---------- */
 .part-title {
-  break-before: page;
+  break-before: auto;
   break-after: auto;
-  padding-top: 6mm;
-  margin-bottom: 7mm;
+  margin-top: 7mm;
+  padding-top: 5mm;
+  border-top: 0.8pt solid #111;
+  margin-bottom: 6mm;
   text-align: center;
 }
 .part-title .num {
@@ -391,6 +393,10 @@ body {
   color: #111;
   font-size: 6.9pt;
 }
+.sidenote .tag-key {
+  text-decoration: underline;
+  text-underline-offset: 1px;
+}
 .note-ref {
   font-size: 6.2pt;
   vertical-align: super;
@@ -407,6 +413,13 @@ body {
   color: #111;
   text-align: justify;
   text-align-last: auto;
+}
+.pair .orig.key::before {
+  content: "★";
+  font-size: 6.4pt;
+  vertical-align: 0.35em;
+  margin-right: 1.1mm;
+  color: #111;
 }
 .pair .trans {
   font-size: 8pt;
@@ -455,9 +468,59 @@ body {
   display: none;
 }
 
+/* ---------- 编末默写速记 ---------- */
+.part-recap {
+  margin-top: 6mm;
+  padding-top: 5mm;
+  border-top: 0.6pt solid #111;
+  break-inside: auto;
+}
+.part-recap h2 {
+  font-size: 13pt;
+  text-align: center;
+  letter-spacing: 0.16em;
+  margin: 0 0 2.5mm;
+  string-set: piecetitle content();
+}
+.part-recap .recap-lead {
+  font-size: 8.2pt;
+  line-height: 1.55;
+  color: #444;
+  text-align: center;
+  margin: 0 0 3mm;
+}
+.recap-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.2pt;
+  line-height: 1.45;
+}
+.recap-table th {
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 0.6pt solid #111;
+  padding: 1.2mm 1.4mm;
+}
+.recap-table td {
+  border-bottom: 0.35pt solid #ccc;
+  padding: 1.0mm 1.4mm;
+  vertical-align: top;
+}
+.recap-table td.name {
+  width: 28mm;
+  font-weight: 700;
+  white-space: nowrap;
+}
+.recap-table tr {
+  break-inside: avoid;
+}
+
 /* ---------- 附录 ---------- */
 .appendix {
-  break-before: page;
+  break-before: auto;
+  margin-top: 6mm;
+  padding-top: 5mm;
+  border-top: 0.6pt solid #111;
 }
 .appendix h1 {
   font-size: 18pt;
@@ -522,6 +585,37 @@ body {
   padding-top: 3.5mm;
   border-bottom: 0.5pt solid #999;
 }
+.selftest {
+  margin-top: 6mm;
+  padding-top: 4mm;
+  border-top: 0.5pt solid #111;
+}
+.selftest h2 {
+  font-size: 12pt;
+  text-align: center;
+  letter-spacing: 0.16em;
+  margin: 0 0 2mm;
+}
+.selftest-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 8.2pt;
+  line-height: 1.4;
+}
+.selftest-table th {
+  text-align: left;
+  font-weight: 700;
+  border-bottom: 0.6pt solid #111;
+  padding: 1.4mm 1.4mm;
+}
+.selftest-table td {
+  border-bottom: 0.45pt solid #bbb;
+  height: 7mm;
+  padding: 0 1.4mm;
+}
+.selftest-table td:nth-child(1) { width: 20mm; }
+.selftest-table td:nth-child(2) { width: 32mm; }
+.selftest-table td:nth-child(3) { width: 32mm; }
 .biblio p {
   font-size: 8.8pt;
   line-height: 1.7;

@@ -14,12 +14,12 @@
 {% macro pair_block(pair) %}
 <div class="pair">
   <div class="pair-main">
-    <div class="orig">{{ pair.orig_html|safe }}</div>
+    <div class="orig{% if pair.key %} key{% endif %}">{{ pair.orig_html|safe }}</div>
     <div class="trans">{{ pair.trans|e }}</div>
   </div>
   <aside class="pair-notes{% if not pair.side_notes %} empty{% endif %}">
     {% for note in pair.side_notes %}
-    <div class="sidenote"><span class="n">{{ note.n }}</span><span class="t">{% if note.tag %}<span class="tag">【{{ note.tag }}】</span>{% endif %}{{ note.text|e }}</span></div>
+    <div class="sidenote"><span class="n">{{ note.n }}</span><span class="t">{% if note.tag %}<span class="tag{% if note.tag == '默写' %} tag-key{% endif %}">【{{ note.tag }}】</span>{% endif %}{{ note.text|e }}</span></div>
     {% endfor %}
   </aside>
 </div>
@@ -56,7 +56,7 @@
   <p class="noindent"><b>二、原文</b>　原文用正文字号排印。诗、词、曲一般一句一行；文、赋按原文连续排布，不再一句一段，译文附在每行之下。</p>
   <p class="noindent"><b>三、译文</b>　每行原文之下附对应的现代汉语译文，以“译”字标示。译文力求贴切、简洁，保留原文的语气与层次；韵文尽量照顾节奏，但不强求押韵。</p>
   <p class="noindent"><b>四、注释</b>　侧栏注以序号随文标出，内容包括生僻字注音、通假字、古今异义、词类活用、特殊句式、典故、人名地名及文化常识。同一条注释在本篇内一般只注一次。</p>
-  <p class="noindent"><b>五、标记</b>　“◆ 高考必背”表示该篇属于新课标高中古诗文背诵推荐篇目；“背诵范围”注明课标规定的节选范围；未标“高考必背”的篇目为教材中的古诗文，供阅读、鉴赏与文言训练使用。</p>
+  <p class="noindent"><b>五、标记</b>　“◆ 高考必背”表示该篇属于新课标高中古诗文背诵推荐篇目；“★”表示该行含高考默写重点，旁栏【默写】条目标出易错字；“背诵范围”注明课标规定的节选范围；未标“高考必背”的篇目为教材中的古诗文，供阅读、鉴赏与文言训练使用。</p>
   <p class="noindent"><b>六、版本</b>　教材以人民教育出版社统编版高中语文教材为准；课标篇目以《普通高中语文课程标准（2017年版2020年修订）》附录为准。原文异文一般不出校，少数重要异文在注中说明。</p>
   <div class="sign">编　者</div>
 </section>
@@ -131,6 +131,21 @@
   {% endif %}
 </article>
 {% endfor %}
+
+{% if part.recap %}
+<section class="part-recap">
+  <h2>本编默写易错字</h2>
+  <p class="recap-lead">★ 为高考默写高频句。以下易错字均取自本编必背篇目，复习时先遮住右栏，按原文默写，再对照订正。</p>
+  <table class="recap-table">
+    <thead><tr><th>篇目</th><th>默写提示</th></tr></thead>
+    <tbody>
+      {% for title, text in part.recap %}
+      <tr><td class="name">{{ title }}</td><td>{{ text }}</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+{% endif %}
 {% endfor %}
 
 <!-- ======================= 附录一 ======================= -->
@@ -161,6 +176,18 @@
       {% endfor %}
     </tbody>
   </table>
+  <div class="selftest">
+    <h2>默写自测记录</h2>
+    <p class="recap-lead">按“篇目—易错字—订正”记录，考前只看错字栏。</p>
+    <table class="selftest-table">
+      <thead><tr><th>日期</th><th>篇目</th><th>写错的字</th><th>正确写法 / 订正</th></tr></thead>
+      <tbody>
+        {% for _ in range(6) %}
+        <tr><td></td><td></td><td></td><td></td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
 </section>
 
 <!-- ======================= 附录二 ======================= -->

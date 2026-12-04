@@ -67,6 +67,7 @@ def merge_prose(work: dict, target: int = 30) -> None:
             current["trans"] += pair.get("trans", "")
             current["side_notes"].extend(pair.get("side_notes") or [])
             current["len"] += visible
+            current["key"] = current.get("key") or pair.get("key", False)
         else:
             if current is not None:
                 merged.append(current)
@@ -75,6 +76,7 @@ def merge_prose(work: dict, target: int = 30) -> None:
                 "trans": pair.get("trans", ""),
                 "side_notes": list(pair.get("side_notes") or []),
                 "len": visible,
+                "key": pair.get("key", False),
             }
     if current is not None:
         merged.append(current)
@@ -125,6 +127,7 @@ def prepare_work(work: dict) -> None:
         parts.append(html.escape(text[pos:]))
         pair["orig_html"] = "".join(parts)
         pair["side_notes"] = notes
+        pair["key"] = any(note["tag"] == "默写" for note in notes)
 
 
 def load_catalog() -> list[dict]:
@@ -200,6 +203,17 @@ def main() -> None:
             total_pairs += len(work["pairs"])
             merge_prose(work)
         parts[-1]["works"].append(work)
+    for part in parts:
+        part["recap"] = []
+        for work in part["works"]:
+            work["recap_notes"] = [
+                note
+                for pair in work.get("pairs") or []
+                for note in pair.get("side_notes") or []
+                if note.get("tag") == "默写"
+            ]
+            for note in work["recap_notes"]:
+                part["recap"].append((work["title"], note["text"]))
     missing = [w["id"] for p in parts for w in p["works"] if not w["has_content"]]
     print(f"works: {len(catalog)}, with content: {len(catalog) - len(missing)}, sentence pairs: {total_pairs}")
     if missing:
