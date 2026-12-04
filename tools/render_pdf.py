@@ -136,7 +136,6 @@ async def main(src: str, out: str) -> None:
                         title = pg.querySelector('.toc-page .front-title') ? '' : '目　录';
                     } else {
                         const pageRect = pg.getBoundingClientRect();
-                        const h = pageRect.height || 1;
                         const markers = [];
                         pg.querySelectorAll('.piece-head h2, .part-recap h2, .appendix h1').forEach((el) => {
                             const r = el.getBoundingClientRect();
@@ -151,19 +150,25 @@ async def main(src: str, out: str) -> None:
                             markers.push({ y: r.top - pageRect.top, kind, text });
                         });
                         markers.sort((a, b) => a.y - b.y);
-                        const first = markers[0];
-                        if (first && first.y <= h * 0.18) {
-                            title = first.text;
-                        } else if (first && first.kind === 'recap' && first.y <= h * 0.15) {
-                            title = first.text;
-                        } else if (first && first.kind === 'appendix' && first.y <= h * 0.45) {
-                            title = first.text;
+                        const firstMarker = markers[0];
+                        const firstPair = pg.querySelector('.pair');
+                        let pairTitle = '';
+                        let pairY = Infinity;
+                        if (firstPair) {
+                            const piece = firstPair.closest('.piece[data-title]');
+                            if (piece) {
+                                pairTitle = piece.getAttribute('data-title') || '';
+                                pairY = firstPair.getBoundingClientRect().top - pageRect.top;
+                            }
+                        }
+                        if (pairTitle && (!firstMarker || pairY <= firstMarker.y)) {
+                            title = pairTitle;
+                        } else if (firstMarker) {
+                            title = firstMarker.text;
                         } else {
                             title = last;
                         }
-                        if (markers.length) {
-                            last = markers[markers.length - 1].text;
-                        }
+                        if (title) last = title;
                     }
                     const m = pg.querySelector('.pagedjs_margin-top-right .pagedjs_margin-content');
                     if (m) m.textContent = title;
