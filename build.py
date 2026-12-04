@@ -54,6 +54,38 @@ def render_orig(text: str) -> str:
     return "".join(parts)
 
 
+def clause_count(text: str) -> int:
+    text = re.sub(r"\[\[.+?\]\]", "", text)
+    return len([s for s in re.split(r"(?<=[，。！？；])", text) if s.strip()])
+
+
+def merge_poem_couplets(work: dict) -> None:
+    """For 诗, merge adjacent one-clause lines into couplets."""
+    if work.get("genre") != "诗":
+        return
+    pairs = work.get("pairs") or []
+    merged: list[dict] = []
+    i = 0
+    while i < len(pairs):
+        a = pairs[i]
+        b = pairs[i + 1] if i + 1 < len(pairs) else None
+        if b is not None and clause_count(a.get("orig", "")) == 1 and clause_count(b.get("orig", "")) == 1:
+            combined = a.get("orig", "") + b.get("orig", "")
+            visible = len(re.sub(r"\[\[.+?\]\]", "", combined))
+            if visible <= 40:
+                merged.append(
+                    {
+                        "orig": combined,
+                        "trans": a.get("trans", "") + b.get("trans", ""),
+                    }
+                )
+                i += 2
+                continue
+        merged.append(a)
+        i += 1
+    work["pairs"] = merged
+
+
 def merge_prose(work: dict, target: int = 30) -> None:
     """Merge sentence pairs into full-width lines for prose works."""
     if work.get("genre") not in ("文", "赋"):
@@ -199,8 +231,9 @@ def main() -> None:
         work["required"] = bool(work.get("required"))
         work["anchor"] = f"w-{item['id']}"
         if work.get("pairs"):
-            prepare_work(work)
             total_pairs += len(work["pairs"])
+            merge_poem_couplets(work)
+            prepare_work(work)
             merge_prose(work)
         parts[-1]["works"].append(work)
     for part in parts:
@@ -215,6 +248,21 @@ def main() -> None:
             for note in work["recap_notes"]:
                 part["recap"].append((work["title"], note["text"]))
     missing = [w["id"] for p in parts for w in p["works"] if not w["has_content"]]
+    # Split the 72-piece checklist into page-sized chunks so each page carries
+    # its own table header (Paged.js does not repeat <thead> on split tables).
+    checklist_chunks = []
+    for start, end in ((0, 2), (2, 5), (5, len(parts))):
+        chunk = []
+        for part in parts[start:end]:
+            reqs = [
+                w
+                for w in part["works"]
+                if w["required"] and w["id"] not in ("daxue", "laozisizhang")
+            ]
+            if reqs:
+                chunk.append({"label": part["label"], "works": reqs})
+        if chunk:
+            checklist_chunks.append(chunk)
     print(f"works: {len(catalog)}, with content: {len(catalog) - len(missing)}, sentence pairs: {total_pairs}")
     if missing:
         print("missing content:", ", ".join(missing))
@@ -233,6 +281,7 @@ def main() -> None:
         total_works=len(catalog),
         total_pairs=total_pairs,
         missing=missing,
+        checklist_chunks=checklist_chunks,
         css=(ROOT / "static" / "book.css").read_text(encoding="utf-8"),
     )
     out_html = DIST / args.out

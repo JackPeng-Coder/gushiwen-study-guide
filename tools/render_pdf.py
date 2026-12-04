@@ -11,6 +11,7 @@ sys.stdout.reconfigure(encoding="utf-8")
 
 ROOT = Path(__file__).resolve().parent.parent
 FONT = ROOT / "assets" / "fonts" / "SourceHanSerifCN-Regular.otf"
+FONT_NUM = ROOT / "assets" / "fonts" / "DejaVuSans-Digits.ttf"
 
 
 def stamp_page_numbers(pdf_path: Path) -> None:
@@ -25,24 +26,59 @@ def stamp_page_numbers(pdf_path: Path) -> None:
             "producer": "gushiwen-study-guide",
         }
     )
+    num_font = pymupdf.Font(fontfile=str(FONT_NUM))
     for i, page in enumerate(doc):
         if i == 0:
             continue
         # stamp the correct physical page number (CSS counters are unreliable
         # after Paged.js splits content across pages)
-        rect = pymupdf.Rect(255, 800, 340, 820)
-        page.insert_textbox(
-            rect,
-            str(i + 1),
+        label = str(i + 1)
+        width = num_font.text_length(label, fontsize=8.5)
+        page.insert_font(fontname="DejaVuSansDigits", fontfile=str(FONT_NUM))
+        page.insert_text(
+            (297.5 - width / 2, 808),
+            label,
             fontsize=8.5,
-            fontname="helv",
+            fontname="DejaVuSansDigits",
+            fontfile=str(FONT_NUM),
             color=(0.12, 0.12, 0.12),
-            align=1,
         )
+    # Normalize every page (including the cover) to exact A4; Chromium/Paged.js
+    # rounds the 210mm width down by ~0.1mm.
+    for page in doc:
+        page.set_mediabox(pymupdf.Rect(0, 0, 595.276, 841.89))
+    toc = doc.get_toc(simple=True)
+    toc.insert(1, [1, "目录", 4])
+    doc.set_toc(toc)
     tmp = pdf_path.with_suffix(".tmp.pdf")
     doc.save(tmp, garbage=4, deflate=True, incremental=False)
     doc.close()
-    tmp.replace(pdf_path)
+
+    # A second pass catches rare pages whose resource dictionary did not accept
+    # the newly embedded page-number font during the first save.
+    doc = pymupdf.open(tmp)
+    for i, page in enumerate(doc):
+        if i == 0:
+            continue
+        label = str(i + 1)
+        page.insert_font(fontname="DejaVuSansDigits", fontfile=str(FONT_NUM))
+        nums = [w[4] for w in page.get_text("words") if w[1] > 790]
+        if label in nums:
+            continue
+        width = num_font.text_length(label, fontsize=8.5)
+        page.insert_text(
+            (297.5 - width / 2, 808),
+            label,
+            fontsize=8.5,
+            fontname="DejaVuSansDigits",
+            fontfile=str(FONT_NUM),
+            color=(0.12, 0.12, 0.12),
+        )
+    tmp2 = pdf_path.with_suffix(".tmp2.pdf")
+    doc.save(tmp2, garbage=4, deflate=True, incremental=False)
+    doc.close()
+    tmp2.replace(pdf_path)
+    tmp.unlink(missing_ok=True)
 
 
 async def main(src: str, out: str) -> None:
@@ -86,6 +122,51 @@ async def main(src: str, out: str) -> None:
                         a.classList.add('static');
                         a.removeAttribute('href');
                     }
+                });
+                // Per-page running header: the piece/section that starts the
+                // page, or the previous piece on continuation pages. A new
+                // section heading near the bottom of a page must not steal the
+                // header from the content above it.
+                let last = '';
+                document.querySelectorAll('.pagedjs_page').forEach((pg) => {
+                    let title = '';
+                    if (pg.querySelector('.cover') || pg.querySelector('.colophon')) {
+                        title = '';
+                    } else if (pg.querySelector('.toc-page')) {
+                        title = pg.querySelector('.toc-page .front-title') ? '' : '目　录';
+                    } else {
+                        const pageRect = pg.getBoundingClientRect();
+                        const h = pageRect.height || 1;
+                        const markers = [];
+                        pg.querySelectorAll('.piece-head h2, .part-recap h2, .appendix h1').forEach((el) => {
+                            const r = el.getBoundingClientRect();
+                            if (r.height <= 0) return;
+                            let kind = 'piece';
+                            let text = (el.textContent || '').trim();
+                            if (el.matches('.part-recap h2')) kind = 'recap';
+                            if (el.matches('.appendix h1')) {
+                                kind = 'appendix';
+                                text = '附　录';
+                            }
+                            markers.push({ y: r.top - pageRect.top, kind, text });
+                        });
+                        markers.sort((a, b) => a.y - b.y);
+                        const first = markers[0];
+                        if (first && first.y <= h * 0.18) {
+                            title = first.text;
+                        } else if (first && first.kind === 'recap' && first.y <= h * 0.15) {
+                            title = first.text;
+                        } else if (first && first.kind === 'appendix' && first.y <= h * 0.45) {
+                            title = first.text;
+                        } else {
+                            title = last;
+                        }
+                        if (markers.length) {
+                            last = markers[markers.length - 1].text;
+                        }
+                    }
+                    const m = pg.querySelector('.pagedjs_margin-top-right .pagedjs_margin-content');
+                    if (m) m.textContent = title;
                 });
             }"""
         )

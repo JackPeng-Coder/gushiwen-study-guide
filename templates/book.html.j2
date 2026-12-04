@@ -53,8 +53,8 @@
 <section class="front">
   <div class="front-title">使 用 说 明</div>
   <p class="noindent"><b>一、篇目</b>　篇名之下依次标注教材册次、单元、作者与出处。第六编为课标补充篇目，按必修、选择性必修、选修的课标顺序排列。</p>
-  <p class="noindent"><b>二、原文</b>　原文用正文字号排印。诗、词、曲一般一句一行；文、赋按原文连续排布，不再一句一段，译文附在每行之下。</p>
-  <p class="noindent"><b>三、译文</b>　每行原文之下附对应的现代汉语译文，以“译”字标示。译文力求贴切、简洁，保留原文的语气与层次；韵文尽量照顾节奏，但不强求押韵。</p>
+  <p class="noindent"><b>二、原文</b>　诗、楚辞、乐府以两句一行为主，长句或叙事可二至四句一行；词、曲按句读/韵句一行；文、赋按原文连续排布，译文附在每行之下。</p>
+  <p class="noindent"><b>三、译文</b>　每行原文之下附对应的现代汉语译文，紧贴原文，不加“译”字标记。译文力求贴切、简洁，保留原文的语气与层次；韵文尽量照顾节奏，但不强求押韵。</p>
   <p class="noindent"><b>四、注释</b>　侧栏注以序号随文标出，内容包括生僻字注音、通假字、古今异义、词类活用、特殊句式、典故、人名地名及文化常识。同一条注释在本篇内一般只注一次。</p>
   <p class="noindent"><b>五、标记</b>　“◆ 高考必背”表示该篇属于新课标高中古诗文背诵推荐篇目；“★”表示该行含高考默写重点，旁栏【默写】条目标出易错字；“背诵范围”注明课标规定的节选范围；未标“高考必背”的篇目为教材中的古诗文，供阅读、鉴赏与文言训练使用。</p>
   <p class="noindent"><b>六、版本</b>　教材以人民教育出版社统编版高中语文教材为准；课标篇目以《普通高中语文课程标准（2017年版2020年修订）》附录为准。原文异文一般不出校，少数重要异文在注中说明。</p>
@@ -64,32 +64,44 @@
 <!-- ======================= 目录 ======================= -->
 <section class="toc-page">
   <div class="front-title">目　　录</div>
-  <table class="toc">
+  <p class="toc-note">正文连续排版，同一页码表示该篇与上篇同页起排；◆ 为高考必背，正文中 ★ 为默写重点。</p>
+  <div class="toc">
     {% for part in parts %}
-    <tr class="part">
-      <td class="t">{{ part.label }}</td>
-      <td class="dots"></td>
-      <td class="pg" data-href="#{{ part.id }}"></td>
-    </tr>
+    <div class="toc-row part">
+      <span class="t">{{ part.label }}</span>
+      <span class="pg" data-href="#{{ part.id }}"></span>
+    </div>
     {% for work in part.works %}
-    <tr class="work">
-      <td class="t"><span class="mark">{% if work.required %}◆{% endif %}</span>{{ work.title }}</td>
-      <td class="dots"></td>
-      <td class="pg" data-href="#{{ work.anchor }}"></td>
-    </tr>
+    <div class="toc-row work">
+      <span class="t"><span class="mark">{% if work.required %}◆{% endif %}</span>{{ work.title }}</span>
+      <span class="dots"></span>
+      <span class="pg" data-href="#h-{{ work.anchor }}"></span>
+    </div>
     {% endfor %}
+    {% if part.recap %}
+    <div class="toc-row work recap-toc">
+      <span class="t"><span class="mark"></span>本编默写易错字</span>
+      <span class="dots"></span>
+      <span class="pg" data-href="#recap-{{ part.id }}"></span>
+    </div>
+    {% endif %}
     {% endfor %}
-    <tr class="part">
-      <td class="t">附录　高考必背篇目索引</td>
-      <td class="dots"></td>
-      <td class="pg" data-href="#appendix-required"></td>
-    </tr>
-    <tr class="part">
-      <td class="t">附录　参考书目与网站</td>
-      <td class="dots"></td>
-      <td class="pg" data-href="#appendix-biblio"></td>
-    </tr>
-  </table>
+    <div class="toc-row appendix-row">
+      <span class="t">附录一　高考必背篇目索引</span>
+      <span class="dots"></span>
+      <span class="pg" data-href="#appendix-required-title"></span>
+    </div>
+    <div class="toc-row appendix-row">
+      <span class="t">附录二　默写自测记录</span>
+      <span class="dots"></span>
+      <span class="pg" data-href="#appendix-selftest-title"></span>
+    </div>
+    <div class="toc-row appendix-row">
+      <span class="t">附录三　参考书目与网站</span>
+      <span class="dots"></span>
+      <span class="pg" data-href="#appendix-biblio-title"></span>
+    </div>
+  </div>
 </section>
 
 <!-- ======================= 正文 ======================= -->
@@ -102,11 +114,11 @@
 </section>
 
 {% for work in part.works %}
-<article class="piece{% if work.genre in ['诗', '词', '曲'] %} poem{% endif %}{% if work.genre in ['诗'] and work.pairs and (work.pairs|length > 24) %} long{% endif %}" id="{{ work.anchor }}">
+<article class="piece{% if work.genre in ['诗', '词', '曲'] %} poem{% endif %}{% if work.genre in ['诗'] and work.pairs and (work.pairs|length > 24) %} long{% endif %}" id="{{ work.anchor }}" data-title="{{ work.title }}" style="string-set: piecetitle '{{ work.title }}';">
   <div class="piece-start">
     <header class="piece-head">
       <div class="kicker">{{ work.volume }}{% if work.unit %} · {{ work.unit }}{% endif %}</div>
-      <h2>{{ work.title }}</h2>
+      <h2 id="h-{{ work.anchor }}">{{ work.title }}</h2>
       <div class="byline">{{ work.author }}{% if work.dynasty %}（{{ work.dynasty }}）{% endif %}{% if work.source %}　{{ work.source }}{% endif %}</div>
       <div class="tags">
         {% if work.required %}<span>◆ 高考必背</span><span class="sep">·</span>{% endif %}
@@ -133,9 +145,11 @@
 {% endfor %}
 
 {% if part.recap %}
-<section class="part-recap">
-  <h2>本编默写易错字</h2>
-  <p class="recap-lead">★ 为高考默写高频句。以下易错字均取自本编必背篇目，复习时先遮住右栏，按原文默写，再对照订正。</p>
+<section class="part-recap" id="recap-{{ part.id }}">
+  <div class="recap-head">
+    <h2>本编默写易错字</h2>
+    <p class="recap-lead">★ 为高考默写高频句。以下易错字均取自本编必背篇目，复习时先遮住右栏，按原文默写，再对照订正。</p>
+  </div>
   <table class="recap-table">
     <thead><tr><th>篇目</th><th>默写提示</th></tr></thead>
     <tbody>
@@ -150,50 +164,55 @@
 
 <!-- ======================= 附录一 ======================= -->
 <section class="appendix" id="appendix-required">
-  <h1>附录一　高考必背篇目索引</h1>
-  <p class="lead">依据《普通高中语文课程标准（2017年版2020年修订）》古诗文背诵推荐篇目整理。方框供背诵打卡使用；页码为本书正文页码。教材中的《大学之道》《老子》四章分别并入《大学》《老子》八章，索引不重复列出。</p>
+  <div class="appendix-head">
+    <h1 id="appendix-required-title">附录一　高考必背篇目索引</h1>
+    <p class="lead">依据《普通高中语文课程标准（2017年版2020年修订）》古诗文背诵推荐篇目整理。方框供背诵打卡使用；页码为本书正文页码。教材中的《大学之道》《老子》四章分别并入《大学》《老子》八章，索引不重复列出。</p>
+  </div>
+  {% for chunk in checklist_chunks %}
   <table class="checklist">
     <thead>
       <tr><th></th><th>篇目</th><th>作者 / 出处</th><th>册次</th><th>页码</th></tr>
     </thead>
     <tbody>
-      {% for part in parts %}
-      {% set reqs = part.works|selectattr("required")|list %}
-      {% if reqs %}
-      <tr class="group"><td colspan="5">{{ part.label }}</td></tr>
-      {% for work in reqs %}
-      {% if work.id not in ["daxue", "laozisizhang"] %}
+      {% for group in chunk %}
+      <tr class="group"><td colspan="5">{{ group.label }}</td></tr>
+      {% for work in group.works %}
       <tr>
         <td class="box">□</td>
         <td>{{ work.title }}</td>
         <td>{{ work.author }}</td>
         <td>{{ work.volume }}</td>
-        <td class="pg"><a href="#{{ work.anchor }}"></a></td>
+        <td class="pg"><a href="#h-{{ work.anchor }}"></a></td>
       </tr>
-      {% endif %}
       {% endfor %}
-      {% endif %}
       {% endfor %}
     </tbody>
   </table>
-  <div class="selftest">
-    <h2>默写自测记录</h2>
-    <p class="recap-lead">按“篇目—易错字—订正”记录，考前只看错字栏。</p>
-    <table class="selftest-table">
-      <thead><tr><th>日期</th><th>篇目</th><th>写错的字</th><th>正确写法 / 订正</th></tr></thead>
-      <tbody>
-        {% for _ in range(6) %}
-        <tr><td></td><td></td><td></td><td></td></tr>
-        {% endfor %}
-      </tbody>
-    </table>
-  </div>
+  {% endfor %}
 </section>
 
 <!-- ======================= 附录二 ======================= -->
+<section class="appendix" id="appendix-selftest">
+  <div class="appendix-head">
+    <h1 id="appendix-selftest-title">附录二　默写自测记录</h1>
+    <p class="lead">按“篇目—易错字—订正”记录，考前只看错字栏。建议每次默写后立即填写，考前集中复习错字栏。</p>
+  </div>
+  <table class="selftest-table">
+    <thead><tr><th>日期</th><th>篇目</th><th>写错的字</th><th>正确写法 / 订正</th></tr></thead>
+    <tbody>
+      {% for _ in range(10) %}
+      <tr><td></td><td></td><td></td><td></td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</section>
+
+<!-- ======================= 附录三 ======================= -->
 <section class="appendix" id="appendix-biblio">
-  <h1>附录二　参考书目与网站</h1>
-  <p class="lead">原文以教材与通行整理本为主，译文、注释为本书新撰。以下资料供读者进一步查考。</p>
+  <div class="appendix-head">
+    <h1 id="appendix-biblio-title">附录三　参考书目与网站</h1>
+    <p class="lead">原文以教材与通行整理本为主，译文、注释为本书新撰。以下资料供读者进一步查考。</p>
+  </div>
   <div class="biblio">
     <p>［1］中华人民共和国教育部．普通高中语文课程标准（2017年版2020年修订）［S］．北京：人民教育出版社，2020．</p>
     <p>［2］人民教育出版社课程教材研究所．普通高中教科书·语文（必修上册、必修下册、选择性必修上册、选择性必修中册、选择性必修下册）［M］．北京：人民教育出版社，2019—2021．</p>
@@ -219,7 +238,7 @@
   <div class="mark">高中古诗文对照译注</div>
   <div class="line"></div>
   <p>部编版高中语文全五册 · 新课标七十二篇</p>
-  <p>共 {{ total_works }} 篇　{{ total_pairs }} 组对照</p>
+  <p>共 {{ total_works }} 篇　{{ total_pairs }} 个句对</p>
   <p>纯白背景 · A4 打印版</p>
   <div class="line"></div>
   <p>编　者：JackPeng</p>

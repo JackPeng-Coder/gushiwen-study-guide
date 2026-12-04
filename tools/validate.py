@@ -46,11 +46,13 @@ def main() -> None:
 
     pdf = pymupdf.open(ROOT / "dist" / "book.pdf")
     full = "\n".join(page.get_text() for page in pdf)
+    flat = re.sub(r"\s+", "", full).replace("（", "").replace("）", "")
     print("pdf pages:", pdf.page_count, "chars:", len(full))
     print("stray note markers:", full.count("[["), full.count("]]"))
     print("empty translations visible:", full.count("译 \n"))
     for item in catalog:
-        if item["title"].replace("（", "").replace("）", "")[:6] not in full:
+        title_key = re.sub(r"\s+", "", item["title"].replace("（", "").replace("）", ""))[:6]
+        if title_key not in flat:
             print("title not found in PDF:", item["id"], item["title"])
 
 

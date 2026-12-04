@@ -34,12 +34,7 @@
     padding-bottom: 1.5mm;
   }
   @top-right {
-    content: string(piecetitle);
-    font-family: "SourceSerif", "SimSun", serif;
-    font-size: 7pt;
-    color: #444;
-    vertical-align: bottom;
-    padding-bottom: 1.5mm;
+    content: "";
   }
   @bottom-center {
     content: none;
@@ -52,10 +47,16 @@
   @top-right { content: none; }
   @bottom-center { content: none; }
 }
+.pagedjs_margin-top-right .pagedjs_margin-content {
+  font-family: "SourceSerif", "SimSun", serif;
+  font-size: 7pt;
+  color: #444;
+  white-space: nowrap;
+}
 
 @page front {
   @top-left { content: none; }
-  @top-right { content: none; }
+  @top-right { content: ""; }
 }
 
 @page part {
@@ -174,56 +175,76 @@ body {
 .toc-page {
   page: front;
   break-after: page;
+  string-set: toctitle "目　录";
+}
+.toc-note {
+  font-size: 8pt;
+  line-height: 1.5;
+  color: #555;
+  margin: 0 0 2mm;
+  text-align: left;
+}
+.toc .recap-toc .t {
+  color: #333;
+  font-size: 9pt;
 }
 .toc {
   width: 100%;
-  border-collapse: collapse;
+  margin-top: 1mm;
   font-size: 9.2pt;
   line-height: 1.4;
-  margin-top: 1mm;
-  table-layout: fixed;
-  break-inside: auto;
 }
-.toc tr {
+.toc-row {
+  display: flex;
+  align-items: baseline;
+  padding: 1.0mm 0;
   break-inside: avoid;
 }
-.toc td {
-  padding: 1.0mm 0;
-  vertical-align: bottom;
+.toc-row .t {
+  flex: 0 0 auto;
+  white-space: nowrap;
   text-align: left;
   text-align-last: auto;
 }
-.toc .part td {
-  font-weight: 700;
-  font-size: 9.6pt;
+.toc-row .dots {
+  flex: 1 1 auto;
+  min-width: 8mm;
+  margin: 0 2mm;
+  border-bottom: 0.5pt dotted #888;
+  transform: translateY(-0.26em);
+}
+.toc-row .pg {
+  flex: 0 0 12mm;
+  text-align: right;
+  text-align-last: auto;
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
+.toc-row.part {
+  border-bottom: 0.4pt solid #bbb;
   padding-top: 4mm;
   padding-bottom: 0.8mm;
-  border-bottom: 0.4pt solid #bbb;
+  font-weight: 700;
+  font-size: 9.6pt;
 }
-.toc .t {
-  white-space: nowrap;
-  width: 66%;
+.toc-row.part .t {
+  flex: 1 1 auto;
 }
-.toc .work .t {
+.toc-row.work .t {
   padding-left: 6mm;
 }
-.toc .work .t .mark {
+.toc-row.work .t .mark {
   display: inline-block;
   width: 4mm;
-  color: #111;
   font-size: 7pt;
   vertical-align: 1.5pt;
 }
-.toc .dots {
-  border-bottom: 0.5pt dotted #888;
-  width: 24%;
+.toc-row.appendix-row {
+  font-weight: 700;
+  font-size: 9.4pt;
 }
-.toc .pg {
-  text-align: right;
-  text-align-last: auto;
-  width: 10%;
-  font-variant-numeric: tabular-nums;
-  white-space: nowrap;
+.toc-row.appendix-row .t {
+  padding-left: 0;
 }
 .toc .pg[data-href]::after {
   content: target-counter(attr(data-href), page);
@@ -234,17 +255,12 @@ body {
 .toc .pg.static {
   color: #111;
 }
-.toc .part .pg.static::after {
-  content: none;
-}
-.toc .part .pg[data-href]::after {
-  content: target-counter(attr(data-href), page);
-}
 
 /* ---------- 编章 ---------- */
 .part-title {
   break-before: auto;
   break-after: auto;
+  break-inside: avoid;
   margin-top: 7mm;
   padding-top: 5mm;
   border-top: 0.8pt solid #111;
@@ -387,6 +403,9 @@ body {
 .sidenote .t {
   flex: 1;
   min-width: 0;
+  padding-right: 1.2mm;
+  overflow-wrap: anywhere;
+  word-break: break-word;
 }
 .sidenote .tag {
   font-weight: 700;
@@ -403,6 +422,9 @@ body {
   line-height: 0;
   margin-left: 0.1em;
   color: #111;
+}
+.note-ref + .note-ref {
+  margin-left: 0.35em;
 }
 
 .pair .orig {
@@ -473,7 +495,7 @@ body {
   margin-top: 6mm;
   padding-top: 5mm;
   border-top: 0.6pt solid #111;
-  break-inside: auto;
+  break-inside: avoid;
 }
 .part-recap h2 {
   font-size: 13pt;
@@ -481,6 +503,15 @@ body {
   letter-spacing: 0.16em;
   margin: 0 0 2.5mm;
   string-set: piecetitle content();
+}
+.recap-head {
+  break-inside: avoid;
+  break-after: avoid;
+}
+.recap-table thead,
+.checklist thead,
+.selftest-table thead {
+  display: table-header-group;
 }
 .part-recap .recap-lead {
   font-size: 8.2pt;
@@ -492,8 +523,21 @@ body {
 .recap-table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 8.2pt;
   line-height: 1.45;
+}
+.recap-table th,
+.recap-table td {
+  text-align: left;
+  text-align-last: auto;
+}
+.recap-table th:nth-child(1),
+.recap-table td:nth-child(1) { width: 30%; }
+.recap-table th:nth-child(2),
+.recap-table td:nth-child(2) { width: 70%; }
+.recap-table thead {
+  break-after: avoid;
 }
 .recap-table th {
   text-align: left;
@@ -507,9 +551,8 @@ body {
   vertical-align: top;
 }
 .recap-table td.name {
-  width: 28mm;
   font-weight: 700;
-  white-space: nowrap;
+  white-space: normal;
 }
 .recap-table tr {
   break-inside: avoid;
@@ -518,9 +561,13 @@ body {
 /* ---------- 附录 ---------- */
 .appendix {
   break-before: auto;
-  margin-top: 6mm;
-  padding-top: 5mm;
+  margin-top: 5mm;
+  padding-top: 4mm;
   border-top: 0.6pt solid #111;
+}
+.appendix-head {
+  break-inside: avoid;
+  break-after: avoid;
 }
 .appendix h1 {
   font-size: 18pt;
@@ -539,9 +586,26 @@ body {
 .checklist {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 8.7pt;
   line-height: 1.45;
+  break-inside: avoid;
 }
+.checklist th,
+.checklist td {
+  text-align: left;
+  text-align-last: auto;
+}
+.checklist th:nth-child(1),
+.checklist td:nth-child(1) { width: 5%; }
+.checklist th:nth-child(2),
+.checklist td:nth-child(2) { width: 40%; }
+.checklist th:nth-child(3),
+.checklist td:nth-child(3) { width: 24%; }
+.checklist th:nth-child(4),
+.checklist td:nth-child(4) { width: 21%; }
+.checklist th:nth-child(5),
+.checklist td:nth-child(5) { width: 10%; }
 .checklist th {
   text-align: left;
   font-weight: 700;
@@ -599,8 +663,14 @@ body {
 .selftest-table {
   width: 100%;
   border-collapse: collapse;
+  table-layout: fixed;
   font-size: 8.2pt;
   line-height: 1.4;
+}
+.selftest-table th,
+.selftest-table td {
+  text-align: left;
+  text-align-last: auto;
 }
 .selftest-table th {
   text-align: left;
@@ -610,7 +680,7 @@ body {
 }
 .selftest-table td {
   border-bottom: 0.45pt solid #bbb;
-  height: 7mm;
+  height: 6.5mm;
   padding: 0 1.4mm;
 }
 .selftest-table td:nth-child(1) { width: 20mm; }

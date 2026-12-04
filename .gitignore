@@ -1,6 +1,7 @@
 _sources/
 assets/fonts/*.otf
 assets/fonts/*.ttf
+!assets/fonts/DejaVuSans-Digits.ttf
 dist/*.png
 dist/sample*
 dist/book.html
